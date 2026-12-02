@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Maps for Hotels — simple guide | ຄູ່ມືງ່າຍໆ</title>
+<style>
+  :root{ --ink:#1a1a2e; --mut:#5a5f72; --line:#e6e7ef; --acc:#0b5fff; --bg:#f7f8fc; --card:#fff; --ok:#0a7a3a; --link:#0b5fff; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Lao",sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  .bar{ position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .bar .brand{ font-weight:700; }
+  .langbtns{ display:flex; gap:6px; }
+  .langbtns button{ border:1px solid var(--line); background:#fff; color:var(--mut); padding:7px 14px; border-radius:8px; cursor:pointer; font-size:14px; font-weight:600; }
+  .langbtns button.on{ background:var(--acc); color:#fff; border-color:var(--acc); }
+  .wrap{ max-width:820px; margin:0 auto; padding:22px 18px 80px; }
+  h1{ font-size:22px; margin:6px 0 2px; }
+  .lead{ color:var(--mut); font-size:14px; margin:0 0 6px; }
+  h2{ font-size:18px; margin:30px 0 8px; padding-top:6px; border-top:2px solid var(--line); }
+  .verdict{ background:var(--card); border-left:4px solid var(--acc); border-radius:8px; padding:12px 14px; margin:14px 0; font-size:15px; }
+  ol.actions{ margin:6px 0; padding-left:0; list-style:none; counter-reset:n; }
+  ol.actions li{ counter-increment:n; margin:10px 0; padding-left:34px; position:relative; }
+  ol.actions li::before{ content:counter(n); position:absolute; left:0; top:0; width:24px; height:24px; background:var(--acc); color:#fff; border-radius:6px; text-align:center; line-height:24px; font-size:13px; font-weight:700; }
+  a{ color:var(--link); text-decoration:none; border-bottom:1px solid #c8d6ff; }
+  a:hover{ border-bottom-color:var(--link); }
+  .url{ font-size:12px; color:var(--mut); }
+  .note{ font-size:13px; color:var(--mut); }
+  .good{ color:var(--ok); font-weight:700; }
+  .bad{ color:#b42318; font-weight:700; }
+  .lang{ display:none; }
+  .lang.show{ display:block; }
+  .check{ background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:12px 0; }
+  .check label{ display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-bottom:1px dashed var(--line); cursor:pointer; }
+  .check label:last-child{ border-bottom:none; }
+  .check input{ margin-top:4px; width:17px; height:17px; accent-color:var(--ok); }
+  .foot{ color:var(--mut); font-size:12px; margin-top:36px; border-top:1px solid var(--line); padding-top:8px; }
+  @media print{ .bar{ display:none; } body{ background:#fff; } }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="brand">🏨 Google Maps — hotels · simple guide</span>
+  <div class="langbtns">
+    <button id="btn-en" class="on">English</button>
+    <button id="btn-lo">ລາວ</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ENGLISH -->
+  <div class="lang show" id="lang-en" data-lang="en">
+    <h1>Google Maps for your hotel — what to do</h1>
+    <p class="lead">Simple steps. Every step has a link. December 2026.</p>
+
+    <div class="verdict">Do these <b>4 things first</b>: ① fill your Google profile, ② add photos, ③ get reviews, ④ connect your price. That's what brings bookings.</div>
+
+    <h2>1. Set up your Google Business Profile</h2>
+    <ol class="actions">
+      <li>Claim your hotel on Google Maps. <a href="https://business.google.com/" target="_blank">business.google.com</a> — press «Add your business» or «Manage now».</li>
+      <li>Choose the right category: <b>Hotel</b>, <b>Guest house</b> or <b>Hostel</b>.</li>
+      <li>Fill in: check-in / check-out time, Wi-Fi, breakfast, parking, languages. <a href="https://support.google.com/business/answer/9177958" target="_blank">How to edit hotel details</a></li>
+      <li>Add your website link → link to your <b>own booking page</b> (not Booking.com). <a href="https://support.google.com/business/answer/6218037" target="_blank">How to add a link</a></li>
+      <li>Use the <b>same name, address, phone</b> on Google, your site, Booking, Agoda. Don't change the name to stuff in keywords.</li>
+    </ol>
+
+    <h2>2. Add photos</h2>
+    <ol class="actions">
+      <li>Upload <b>20–50 photos</b>: outside, rooms, bathrooms, common area. <a href="https://business.google.com/" target="_blank">Upload here</a></li>
+      <li>Pick a <b>cover photo</b> (best outside shot).</li>
+      <li>Add 2–3 new photos <b>every month</b>.</li>
+      <li class="note">Photo rules &amp; tips: <a href="https://services.google.com/fh/files/helpcenter/hotels_gbp_best_practices_playbook_2026.pdf" target="_blank">Google's hotel playbook (PDF)</a></li>
+    </ol>
+
+    <h2>3. Get reviews</h2>
+    <ol class="actions">
+      <li>Ask every guest to leave a review — show a <b>QR code</b> at checkout, send a link after they leave.</li>
+      <li>Reply to <b>every</b> review within 1–2 days. <a href="https://support.google.com/business/answer/3474122" target="_blank">How to reply</a></li>
+      <li><span class="good">OK:</span> a guest may write a review while still at your hotel, same Wi-Fi — that's allowed.</li>
+      <li><span class="bad">Not OK:</span> giving a discount for a review, or asking only happy guests. Google removes/punishes that.</li>
+    </ol>
+
+    <h2>4. Show your price on Google (Free Booking Links)</h2>
+    <ol class="actions">
+      <li>You need a booking system that is a Google partner. <a href="https://developers.google.com/hotels/connectivity-partners" target="_blank">Full partner list</a> (SiteMinder, Cloudbeds, D-EDGE, Mews…)</li>
+      <li>Your booking system sends your prices to Google Hotel Center. <a href="https://support.google.com/hotelprices/answer/11946931" target="_blank">How it works</a></li>
+      <li>Then your price shows next to Booking/Agoda — <b>free</b>, with an <b>«Official site»</b> badge. <a href="https://support.google.com/hotelprices/answer/10472394" target="_blank">What Free Booking Links are</a></li>
+      <li><span class="bad">Important:</span> your direct price must not be higher than Booking/Agoda, or Google hides it. <a href="https://support.google.com/hotelprices/answer/6064419" target="_blank">Price accuracy rules</a></li>
+      <li><span class="note">Note: manual price entry is closed (since July 2025). You must go through a partner. <a href="https://support.google.com/hotelprices/answer/16483843" target="_blank">Details</a></span></li>
+    </ol>
+
+    <h2>5. Posts and Q&amp;A</h2>
+    <ol class="actions">
+      <li>Post something 1–2 times a week (room, offer, event).</li>
+      <li>Answer the Q&amp;A questions on your profile.</li>
+    </ol>
+
+    <h2>6. Your website</h2>
+    <ol class="actions">
+      <li>Make it <b>fast on mobile</b>, one page per room, one clear <b>«Book now»</b> button.</li>
+      <li>Write 3–5 useful local pages (how to cross the border, slow boat, what to do nearby).</li>
+    </ol>
+
+    <h2>7. For 2027</h2>
+    <ol class="actions">
+      <li>Connect your price feed <b>now</b> — it unlocks free links + ads. Hotel ads stop working without it. <a href="https://support.google.com/google-ads/answer/9244120" target="_blank">Hotel ads basics</a></li>
+    </ol>
+
+    <h2>8. Checklist</h2>
+    <div class="check">
+      <label><input type="checkbox"><span>Claimed profile, correct category, all details, website link.</span></label>
+      <label><input type="checkbox"><span>20–50 photos, cover photo, updated monthly.</span></label>
+      <label><input type="checkbox"><span>Review system (QR + follow-up), replying to all.</span></label>
+      <label><input type="checkbox"><span>Free Booking Links connected via partner, price not higher than OTA.</span></label>
+      <label><input type="checkbox"><span>1–2 posts per week + Q&amp;A answered.</span></label>
+      <label><input type="checkbox"><span>Fast mobile site, room pages, «Book now» button.</span></label>
+    </div>
+
+    <p class="foot">DirectGuest · December 2026. Sources: Google support (links above).</p>
+  </div>
+
+  <!-- LAO -->
+  <div class="lang" id="lang-lo" data-lang="lo">
+    <h1>Google Maps ສຳລັບໂຮງແຮມ — ເຮັດຫຍັງແດ່</h1>
+    <p class="lead">ຂັ້ນຕອນງ່າຍໆ. ທຸກຂັ້ນຕອນມີລິ້ງ. ທັນວາ 2026.</p>
+
+    <div class="verdict">ເຮັດ <b>4 ຢ່າງນີ້ກ່ອນ</b>: ① ຕື່ມໂປຣໄຟລ໌ Google ໃຫ້ຄົບ, ② ໃສ່ຮູບ, ③ ເກັບລີວິວ, ④ ເຊື່ອມລາຄາ. ອັນນີ້ແຫຼະທີ່ນຳການຈອງມາໃຫ້.</div>
+
+    <h2>1. ຕັ້ງ Google Business Profile</h2>
+    <ol class="actions">
+      <li>ລົງທະບຽນໂຮງແຮມໃນ Google Maps. <a href="https://business.google.com/" target="_blank">business.google.com</a> — ກົດ «Add your business» ຫຼື «Manage now».</li>
+      <li>ເລືອກປະເພດໃຫ້ຖືກ: <b>Hotel</b>, <b>Guest house</b> ຫຼື <b>Hostel</b>.</li>
+      <li>ຕື່ມ: ເວລາ check-in / check-out, Wi-Fi, ອາຫານເຊົ້າ, ບ່ອນຈອດລົດ, ພາສາ. <a href="https://support.google.com/business/answer/9177958" target="_blank">ວິທີແກ້ລາຍລະອຽດໂຮງແຮມ</a></li>
+      <li>ໃສ່ລິ້ງເວັບໄຊ → ລິ້ງຫາ <b>ໜ້າຈອງຂອງຕົນເອງ</b> (ບໍ່ແມ່ນ Booking.com). <a href="https://support.google.com/business/answer/6218037" target="_blank">ວິທີໃສ່ລິ້ງ</a></li>
+      <li>ໃຊ້ <b>ຊື່, ທີ່ຢູ່, ເບີໂທ ຄືກັນ</b> ຢູ່ Google, ເວັບໄຊ, Booking, Agoda.</li>
+    </ol>
+
+    <h2>2. ໃສ່ຮູບ</h2>
+    <ol class="actions">
+      <li>ອັບ <b>20–50 ຮູບ</b>: ພາຍນອກ, ຫ້ອງ, ຫ້ອງນ້ຳ, ພື້ນທີ່ລວມ. <a href="https://business.google.com/" target="_blank">ອັບຢູ່ນີ້</a></li>
+      <li>ເລືອກ <b>ຮູບປົກ</b> (ຮູບພາຍນອກດີທີ່ສຸດ).</li>
+      <li>ເພີ່ມຮູບໃໝ່ 2–3 ຮູບ <b>ທຸກເດືອນ</b>.</li>
+      <li class="note">ເຄັດລັບຮູບ: <a href="https://services.google.com/fh/files/helpcenter/hotels_gbp_best_practices_playbook_2026.pdf" target="_blank">Google hotel playbook (PDF)</a></li>
+    </ol>
+
+    <h2>3. ເກັບລີວິວ</h2>
+    <ol class="actions">
+      <li>ຂໍໃຫ້ແຂກທຸກຄົນຂຽນລີວິວ — ຕິດ <b>QR code</b> ຕອນ check-out, ສົ່ງລິ້ງຫຼັງແຂກອອກ.</li>
+      <li>ຕອບ <b>ທຸກ</b> ລີວິວພາຍໃນ 1–2 ມື້. <a href="https://support.google.com/business/answer/3474122" target="_blank">ວິທີຕອບ</a></li>
+      <li><span class="good">ອະນຸຍາດ:</span> ແຂກຂຽນລີວິວຕອນຍັງຢູ່ໂຮງແຮມ / Wi-Fi ດຽວກັນ — ໄດ້ເລີຍ.</li>
+      <li><span class="bad">ບໍ່ໄດ້:</span> ໃຫ້ສ່ວນຫຼຸດເພື່ອແລກລີວິວ, ຫຼື ຖາມແຕ່ແຂກທີ່ພໍໃຈ. Google ລົງໂທດ.</li>
+    </ol>
+
+    <h2>4. ສະແດງລາຄາໃນ Google (Free Booking Links)</h2>
+    <ol class="actions">
+      <li>ຕ້ອງມີລະບົບຈອງທີ່ເປັນ partner ຂອງ Google. <a href="https://developers.google.com/hotels/connectivity-partners" target="_blank">ລາຍຊື່ partner</a> (SiteMinder, Cloudbeds, D-EDGE, Mews…)</li>
+      <li>ລະບົບຈອງສົ່ງລາຄາໄປ Google Hotel Center. <a href="https://support.google.com/hotelprices/answer/11946931" target="_blank">ວິທີເຮັດວຽກ</a></li>
+      <li>ລາຄາເຈົ້າຈະສະແດງຢູ່ຂ້າງ Booking/Agoda — <b>ຟຣີ</b>, ມີປ້າຍ <b>«Official site»</b>. <a href="https://support.google.com/hotelprices/answer/10472394" target="_blank">Free Booking Links ແມ່ນຫຍັງ</a></li>
+      <li><span class="bad">ສຳຄັນ:</span> ລາຄາໂດຍກົງຕ້ອງບໍ່ແພງກວ່າ Booking/Agoda, ບໍ່ດັ່ງນັ້ນ Google ເຊື່ອງ. <a href="https://support.google.com/hotelprices/answer/6064419" target="_blank">ກົດລາຄາ</a></li>
+      <li><span class="note">ໝາຍເຫດ: ການໃສ່ລາຄາເອງຖືກປິດແລ້ວ (ຕັ້ງແຕ່ ກໍລະກົດ 2025). ຕ້ອງຜ່ານ partner. <a href="https://support.google.com/hotelprices/answer/16483843" target="_blank">ລາຍລະອຽດ</a></span></li>
+    </ol>
+
+    <h2>5. Posts ແລະ Q&amp;A</h2>
+    <ol class="actions">
+      <li>ໂພສ 1–2 ເທື່ອ/ອາທິດ (ຫ້ອງ, ໂປຣໂມຊັນ, ກິດຈະກຳ).</li>
+      <li>ຕອບຄຳຖາມ Q&amp;A ໃນໂປຣໄຟລ໌.</li>
+    </ol>
+
+    <h2>6. ເວັບໄຊ</h2>
+    <ol class="actions">
+      <li>ເຮັດໃຫ້ <b>ໄວໃນມືຖື</b>, ໜຶ່ງໜ້າຕໍ່ຫ້ອງ, ປຸ່ມ <b>«Book now»</b> ຊັດເຈນ.</li>
+      <li>ຂຽນ 3–5 ໜ້າທ້ອງຖິ່ນທີ່ມີປະໂຫຍດ (ຂ້າມຊາຍແດນ, slow boat, ເຮັດຫຍັງໃກ້ໆ).</li>
+    </ol>
+
+    <h2>7. ສຳລັບ 2027</h2>
+    <ol class="actions">
+      <li>ເຊື່ອມ price feed <b>ດຽວນີ້</b> — ມັນປົດລັອກລິ້ງຟຣີ + ໂຄສະນາ. ໂຄສະນາໂຮງແຮມຕາຍຖ້າບໍ່ມີມັນ. <a href="https://support.google.com/google-ads/answer/9244120" target="_blank">ໂຄສະນາໂຮງແຮມ</a></li>
+    </ol>
+
+    <h2>8. Checklist</h2>
+    <div class="check">
+      <label><input type="checkbox"><span>ລົງທະບຽນ, ປະເພດຖືກ, ຂໍ້ມູນຄົບ, ລິ້ງເວັບໄຊ.</span></label>
+      <label><input type="checkbox"><span>ຮູບ 20–50, ຮູບປົກ, ອັບເດດທຸກເດືອນ.</span></label>
+      <label><input type="checkbox"><span>ລະບົບລີວິວ (QR + ຕິດຕາມ), ຕອບທຸກອັນ.</span></label>
+      <label><input type="checkbox"><span>Free Booking Links ຜ່ານ partner, ລາຄາບໍ່ແພງກວ່າ OTA.</span></label>
+      <label><input type="checkbox"><span>ໂພສ 1–2 ເທື່ອ/ອາທິດ + ຕອບ Q&amp;A.</span></label>
+      <label><input type="checkbox"><span>ເວັບໄຊໄວ, ໜ້າຫ້ອງ, ປຸ່ມ «Book now».</span></label>
+    </div>
+
+    <p class="foot">DirectGuest · ທັນວາ 2026. ແຫຼ່ງ: Google support (ລິ້ງຂ້າງເທິງ).</p>
+  </div>
+
+</div>
+
+<script>
+  (function(){
+    var en=document.getElementById('lang-en'), lo=document.getElementById('lang-lo');
+    var bEn=document.getElementById('btn-en'), bLo=document.getElementById('btn-lo');
+    function show(lang, persist){
+      var e = lang==='en';
+      en.classList.toggle('show', e); lo.classList.toggle('show', !e);
+      bEn.classList.toggle('on', e); bLo.classList.toggle('on', !e);
+      if(persist){ try{ localStorage.setItem('lang', lang); }catch(_){} }
+    }
+    var saved=null; try{ saved=localStorage.getItem('lang'); }catch(_){}
+    var nav=(navigator.language||'').toLowerCase();
+    show(saved || (nav.indexOf('lo')===0 ? 'lo':'en'), false);
+    bEn.addEventListener('click', function(){ show('en',true); });
+    bLo.addEventListener('click', function(){ show('lo',true); });
+  })();
+</script>
+
+</body>
+</html>
