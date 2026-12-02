@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>More direct bookings without overpaying | ຍອດຂາຍໂດຍກົງ ບໍ່ເສຍເງິນເກີນ</title>
+<style>
+  :root{ --ink:#1a1a2e; --mut:#5a5f72; --line:#e6e7ef; --acc:#0b5fff; --bg:#f7f8fc; --card:#fff; --ok:#0a7a3a; --amber:#b75c00; --bad:#b42318; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Lao",sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  .bar{ position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .bar .brand{ font-weight:700; }
+  .langbtns{ display:flex; gap:6px; }
+  .langbtns button{ border:1px solid var(--line); background:#fff; color:var(--mut); padding:7px 14px; border-radius:8px; cursor:pointer; font-size:14px; font-weight:600; }
+  .langbtns button.on{ background:var(--acc); color:#fff; border-color:var(--acc); }
+  .wrap{ max-width:860px; margin:0 auto; padding:22px 18px 80px; }
+  h1{ font-size:22px; margin:6px 0 2px; }
+  .lead{ color:var(--mut); font-size:14px; margin:0 0 6px; }
+  h2{ font-size:19px; margin:32px 0 10px; padding-top:8px; border-top:2px solid var(--line); }
+  .verdict{ background:var(--card); border-left:4px solid var(--acc); border-radius:8px; padding:13px 15px; margin:16px 0; font-size:15px; }
+  p{ margin:8px 0; }
+  ul,ol{ margin:8px 0; padding-left:22px; }
+  li{ margin:6px 0; }
+  a{ color:var(--acc); text-decoration:none; border-bottom:1px solid #c8d6ff; }
+  .tier{ display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:20px; margin-right:6px; vertical-align:1px; }
+  .tier.free{ background:#e3f6ea; color:var(--ok); }
+  .tier.cheap{ background:#fdf1e3; color:var(--amber); }
+  .tier.paid{ background:#fdeaea; color:var(--bad); }
+  .why{ color:var(--mut); font-size:13px; }
+  .lang{ display:none; }
+  .lang.show{ display:block; }
+  .foot{ color:var(--mut); font-size:12px; margin-top:36px; border-top:1px solid var(--line); padding-top:8px; }
+  @media print{ .bar{ display:none; } body{ background:#fff; } }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="brand">📈 Direct bookings — without overpaying</span>
+  <div class="langbtns">
+    <button id="btn-en" class="on">English</button>
+    <button id="btn-lo">ລາວ</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ENGLISH -->
+  <div class="lang show" id="lang-en" data-lang="en">
+    <h1>More direct bookings — without overpaying</h1>
+    <p class="lead">What to do, in order of return-per-cost. Free first. December 2026.</p>
+
+    <div class="verdict"><strong>The rule.</strong> The cheapest things give 80% of the result.
+    Do everything <strong>free</strong> first, then a few <strong>cheap</strong> things, and reach for
+    <strong>paid</strong> only last — because a direct booking is worth ~65% more than an OTA one
+    ($516 vs $312 average), so the margin to protect is already in your pocket before you spend anything.</div>
+
+    <h2><span class="tier free">FREE</span> Do these first — zero cost</h2>
+    <ol>
+      <li><strong>Fill your Google Business Profile completely</strong> — correct category, amenities, description, website link. A complete profile gets 7× more clicks, for free. <a href="https://business.google.com/" target="_blank">business.google.com</a></li>
+      <li><strong>Free Booking Links</strong> — your direct price shows next to Booking/Agoda, free, 0% commission, with an «Official site» badge. This is the single highest-return move. <a href="https://support.google.com/hotelprices/answer/10472394" target="_blank">What it is</a> · <a href="https://developers.google.com/hotels/connectivity-partners" target="_blank">partner list</a></li>
+      <li><strong>Collect reviews</strong> — QR at checkout, ask on-site, reply to all. Reviews are ~20% of local ranking and cost nothing. <a href="https://support.google.com/business/answer/3474122" target="_blank">How to reply</a></li>
+      <li><strong>Upload good photos</strong> (20–50, by category) and refresh monthly. Free, lifts conversion.</li>
+      <li><strong>Google Posts + Q&amp;A + Things to Do</strong> — keep the card active, free.</li>
+      <li><strong>Free listings</strong> on TripAdvisor, Facebook, Instagram, Apple Maps, Bing — same photos, same NAP. No paid upgrades yet.</li>
+    </ol>
+
+    <h2><span class="tier cheap">CHEAP</span> A little money, per-booking payback</h2>
+    <ol>
+      <li><strong>Your own booking engine / channel manager</strong> (Little Hotelier, Cloudbeds, eviivo) — from ~$30–100/month. This is what actually unlocks the free price on Google, so it pays for itself by skipping OTA commission (15–25%) on direct stays.</li>
+      <li><strong>A fast mobile website</strong> with room pages and one «Book now» button. A template + hosting is cheap; you don't need a custom build.</li>
+    </ol>
+
+    <h2><span class="tier paid">PAID</span> Only after the free stuff is done</h2>
+    <ol>
+      <li><strong>Hotel Ads</strong> — just for brand defense (when an OTA bids on your own name) and specific empty dates. €25–50/day, measure cost-per-booking. Never bid on «hotels in [city]». <a href="https://support.google.com/google-ads/answer/9244120" target="_blank">Basics</a></li>
+      <li><strong>Skip entirely:</strong> paid directory upgrades, TripAdvisor Business Advantage, AI/SEO agencies, expensive web redesigns — they overcharge for what the free steps already cover.</li>
+    </ol>
+
+    <h2>What NOT to overpay for</h2>
+    <ul>
+      <li><span class="why">Commission-based hotel ads — dead, don't pay anyone for them.</span></li>
+      <li><span class="why">Expensive content farms / 30+ blog posts — don't pay off for a small place.</span></li>
+      <li><span class="why">Paying to "rank on Google Maps" — can't be bought; ranking comes from the free factors (profile, reviews, photos, price accuracy).</span></li>
+      <li><span class="why">OTAs for every booking — they're fine for discovery, but every booking you convert to direct saves their 15–25% commission.</span></li>
+    </ul>
+
+    <h2>Order of operations (the whole point)</h2>
+    <ol>
+      <li>Free: profile → price (Free Booking Links) → reviews → photos.</li>
+      <li>Cheap: booking engine + simple fast site.</li>
+      <li>Paid: only brand defense once the free funnel works.</li>
+    </ol>
+
+    <p class="foot">DirectGuest · December 2026 · Sources: Google support &amp; developer docs (linked).</p>
+  </div>
+
+  <!-- LAO -->
+  <div class="lang" id="lang-lo" data-lang="lo">
+    <h1>ຍອດຂາຍໂດຍກົງຫຼາຍຂຶ້ນ — ບໍ່ເສຍເງິນເກີນ</h1>
+    <p class="lead">ເຮັດຫຍັງ, ຕາມລຳດັບຜົນຕອບແທນຕໍ່ຄ່າໃຊ້ຈ່າຍ. ຟຣີກ່ອນ. ທັນວາ 2026.</p>
+
+    <div class="verdict"><strong>ກົດ.</strong> ສິ່ງຖືກທີ່ສຸດໃຫ້ຜົນ 80%. ເຮັດທຸກຢ່າງທີ່ <strong>ຟຣີ</strong> ກ່ອນ, ຈາກນັ້ນ <strong>ຖືກ</strong>, ສຸດທ້າຍຈຶ່ງ <strong>ເສຍເງິນ</strong> — ເພາະການຈອງໂດຍກົງມີຄ່າຫຼາຍກວ່າ OTA ~65% ($516 ຕໍ່ $312), ກຳໄລທີ່ຕ້ອງປົກປ້ອງຢູ່ໃນກະເປົ໋າແລ້ວກ່ອນຈະໃຊ້ເງິນ.</div>
+
+    <h2><span class="tier free">ຟຣີ</span> ເຮັດກ່ອນ — ບໍ່ມີຄ່າ</h2>
+    <ol>
+      <li><strong>ຕື່ມ Google Business Profile ໃຫ້ຄົບ</strong> — ປະເພດຖືກ, ສິ່ງອຳນວຍຄວາມສະດວກ, ຄຳອະທິບາຍ, ລິ້ງເວັບໄຊ. ໂປຣໄຟລ໌ຄົບ = ຄລິກຫຼາຍ 7 ເທົ່າ, ຟຣີ. <a href="https://business.google.com/" target="_blank">business.google.com</a></li>
+      <li><strong>Free Booking Links</strong> — ລາຄາໂດຍກົງສະແດງຢູ່ຂ້າງ Booking/Agoda, ຟຣີ, 0% ຄ່ານາຍໜ້າ, ປ້າຍ «Official site». ອັນນີ້ໃຫ້ຜົນສູງສຸດ. <a href="https://support.google.com/hotelprices/answer/10472394" target="_blank">ມັນແມ່ນຫຍັງ</a> · <a href="https://developers.google.com/hotels/connectivity-partners" target="_blank">ລາຍຊື່ partner</a></li>
+      <li><strong>ເກັບລີວິວ</strong> — QR ຕອນ check-out, ຂໍຕອນຢູ່ສະຖານທີ່, ຕອບທຸກອັນ. ລີວິວ ≈20% ຂອງການຈັດອັນດັບ, ບໍ່ມີຄ່າ. <a href="https://support.google.com/business/answer/3474122" target="_blank">ວິທີຕອບ</a></li>
+      <li><strong>ໃສ່ຮູບດີ</strong> (20–50, ຕາມໝວດ) ແລະ ອັບເດດທຸກເດືອນ. ຟຣີ.</li>
+      <li><strong>Google Posts + Q&amp;A + Things to Do</strong> — ເຮັດໃຫ້ໂປຣໄຟລ໌ສົດ, ຟຣີ.</li>
+      <li><strong>ລົງທະບຽນຟຣີ</strong> ທີ່ TripAdvisor, Facebook, Instagram, Apple Maps, Bing — ຮູບ ແລະ NAP ຄືກັນ.</li>
+    </ol>
+
+    <h2><span class="tier cheap">ຖືກ</span> ເງິນໜ້ອຍ, ຄືນຕໍ່ຈອງ</h2>
+    <ol>
+      <li><strong>booking engine / channel manager ຂອງຕົນ</strong> (Little Hotelier, Cloudbeds, eviivo) — ຈາກ ~$30–100/ເດືອນ. ມັນປົດລັອກລາຄາຟຣີໃນ Google ແລະ ປະຢັດຄ່ານາຍໜ້າ OTA (15–25%).</li>
+      <li><strong>ເວັບໄຊໄວມືຖື</strong> ມີໜ້າຫ້ອງ ແລະ ປຸ່ມ «Book now» ໜຶ່ງ. ໃຊ້ເທັມເພຼດຖືກໆ, ບໍ່ຕ້ອງສ້າງເອງ.</li>
+    </ol>
+
+    <h2><span class="tier paid">ເສຍເງິນ</span> ພຽງແຕ່ຫຼັງເຮັດຟຣີໝົດ</h2>
+    <ol>
+      <li><strong>Hotel Ads</strong> — ແຕ່ປົກປ້ອງແບຣນ ແລະ ວັນທີ່ຫວ່າງ. €25–50/ວັນ, ວັດ cost-per-booking. <a href="https://support.google.com/google-ads/answer/9244120" target="_blank">ພື້ນຖານ</a></li>
+      <li><strong>ຂ້າມໄປເລີຍ:</strong> ອັບເກຣດ directory ເສຍເງິນ, TripAdvisor Business Advantage, ເອເຈນຊີ SEO/AI, ເວັບໄຊລາຄາແພງ.</li>
+    </ol>
+
+    <h2>ຢ່າເສຍເງິນເກີນສຳລັບ</h2>
+    <ul>
+      <li><span class="why">ໂຄສະນາຄ່ານາຍໜ້າ — ຕາຍແລ້ວ, ຢ່າຈ່າຍໃຜ.</span></li>
+      <li><span class="why">content farm / 30+ ບົດ — ບໍ່ຄຸ້ມສຳລັບກິດຈະການນ້ອຍ.</span></li>
+      <li><span class="why">ຈ່າຍເພື່ອ «ຕິດອັນດັບ Google Maps» — ຊື້ບໍ່ໄດ້; ມາຈາກປັດໄຈຟຣີ (ໂປຣໄຟລ໌, ລີວິວ, ຮູບ, ລາຄາຖືກ).</span></li>
+      <li><span class="why">OTA ທຸກການຈອງ — ດີສຳລັບຫາລູກຄ້າ, ແຕ່ທຸກການຈອງທີ່ປ່ຽນເປັນໂດຍກົງ ປະຢັດ 15–25%.</span></li>
+    </ul>
+
+    <h2>ລຳດັບ (ຫົວໃຈຂອງເລື່ອງ)</h2>
+    <ol>
+      <li>ຟຣີ: ໂປຣໄຟລ໌ → ລາຄາ (Free Booking Links) → ລີວິວ → ຮູບ.</li>
+      <li>ຖືກ: booking engine + ເວັບໄຊໄວ.</li>
+      <li>ເສຍເງິນ: ພຽງແຕ່ປົກປ້ອງແບຣນ ເມື່ອຟຣີເຮັດວຽກແລ້ວ.</li>
+    </ol>
+
+    <p class="foot">DirectGuest · ທັນວາ 2026 · ແຫຼ່ງ: Google support &amp; developer docs.</p>
+  </div>
+
+</div>
+
+<script>
+  (function(){
+    var en=document.getElementById('lang-en'), lo=document.getElementById('lang-lo');
+    var bEn=document.getElementById('btn-en'), bLo=document.getElementById('btn-lo');
+    function show(lang, persist){
+      var e = lang==='en';
+      en.classList.toggle('show', e); lo.classList.toggle('show', !e);
+      bEn.classList.toggle('on', e); bLo.classList.toggle('on', !e);
+      if(persist){ try{ localStorage.setItem('lang', lang); }catch(_){} }
+    }
+    var saved=null; try{ saved=localStorage.getItem('lang'); }catch(_){}
+    var nav=(navigator.language||'').toLowerCase();
+    show(saved || (nav.indexOf('lo')===0 ? 'lo':'en'), false);
+    bEn.addEventListener('click', function(){ show('en',true); });
+    bLo.addEventListener('click', function(){ show('lo',true); });
+  })();
+</script>
+
+</body>
+</html>
