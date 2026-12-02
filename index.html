@@ -80,7 +80,7 @@
       <li><strong>Quantity:</strong> 50–150 total; a small property needs at least 20–30.</li>
       <li><strong>Categories (all required):</strong> exterior (facade/entrance) + interior (rooms, common areas) + amenity (breakfast, lounge, view). Facade-only or rooms-only lowers trust.</li>
       <li><strong>Cover photo</strong> — the main visual in search results.</li>
-      <li><strong>Freshness:</strong> add 2–3 new photos every month; photos older than 90 days read as «inactive business».</li>
+      <li><strong>Freshness — this is NOT re-shooting rooms.</strong> "Fresh photos" just keeps the card looking alive. Add phone snapshots of what actually changes: the season, breakfast, the reception, an event, the view in a different season. Your room photos stay valid for years — you don't re-shoot them.</li>
       <li><strong>Quality:</strong> real shots, not stock, high resolution. Short video walk-throughs help too.</li>
     </ul>
 
@@ -105,6 +105,15 @@
       <li><span class="why">Dead / closed:</span> «Book on Google» (closed 2022), commission-based Hotel Ads models, manual price entry (closed July 2025), and «Reserve with Google» (that's restaurants, not hotels). Don't waste time on them.</li>
     </ul>
     <p><strong>Result:</strong> Google reports +30% incremental direct bookings; D-EDGE measured Free Booking Links = 34% of Hotel Ads revenue at zero media cost.</p>
+    <div style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0;">
+      <strong>How much the booking engine costs (Beds24, real price):</strong>
+      <div style="margin:10px 0;display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+        <label>Rooms: <input type="number" id="rooms-en" value="14" min="1" max="500" style="width:72px;padding:6px;border:1px solid var(--line);border-radius:6px;"></label>
+        <label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" id="google-en" checked> Google price feed</label>
+      </div>
+      <div style="font-size:20px;font-weight:700;" id="out-en">€63.90 / month</div>
+      <div class="why" id="sub-en">≈ $70 · €14.90 + €3.00/room + €0.50/room Google</div>
+    </div>
 
     <h2>5. Hotel Ads — paid, only after the free links</h2>
     <ul>
@@ -176,7 +185,7 @@
       <li><strong>ຈຳນວນ:</strong> 50–150 ຮູບ; ກິດຈະການຂະໜາດນ້ອຍ ຢ່າງໜ້ອຍ 20–30.</li>
       <li><strong>ໝວດ (ຈຳເປັນທັງໝົດ):</strong> ພາຍນອກ + ພາຍໃນ + ສິ່ງອຳນວຍຄວາມສະດວກ.</li>
       <li><strong>ຮູບປົກ</strong> — ພາບຫຼັກໃນຜົນການຄົ້ນຫາ.</li>
-      <li><strong>ຮູບໃໝ່:</strong> ເພີ່ມ 2–3 ຮູບທຸກເດືອນ.</li>
+      <li><strong>ຮູບໃໝ່ — ບໍ່ແມ່ນຖ່າຍຫ້ອງໃໝ່.</strong> «ຮູບໃໝ່» ພຽງເຮັດໃຫ້ໂປຣໄຟລ໌ເບິ່ງສົດ. ຖ່າຍດ້ວຍໂທລະສັບສິ່ງທີ່ປ່ຽນແປງ: ລະດູການ, ອາຫານເຊົ້າ, ເຫດການ, ວິວຄົນລະລະດູ. ຮູບຫ້ອງຢູ່ໄດ້ຫຼາຍປີ — ບໍ່ຕ້ອງຖ່າຍໃໝ່.</li>
       <li><strong>ຄຸນນະພາບ:</strong> ຮູບຈິງ, ບໍ່ແມ່ນສະຕັອກ, ຄວາມລະອຽດສູງ.</li>
     </ul>
 
@@ -200,6 +209,15 @@
       <li><span class="why">ໝົດອາຍຸ:</span> «Book on Google» (ປິດ 2022), ແບບຄ່ານາຍໜ້າ, ໃສ່ລາຄາເອງ (ປິດ 2025), «Reserve with Google» (ຮ້ານອາຫານ).</li>
     </ul>
     <p><strong>ຜົນ:</strong> Google ລາຍງານ +30% ການຈອງໂດຍກົງເພີ່ມ; D-EDGE ວັດໄດ້ 34% ຂອງລາຍຮັບ Hotel Ads ທີ່ຄ່າສື່ 0.</p>
+    <div style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0;">
+      <strong>ລາຄາ booking engine (Beds24, ລາຄາແທ້):</strong>
+      <div style="margin:10px 0;display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+        <label>ຫ້ອງ: <input type="number" id="rooms-lo" value="14" min="1" max="500" style="width:72px;padding:6px;border:1px solid var(--line);border-radius:6px;"></label>
+        <label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" id="google-lo" checked> Google price feed</label>
+      </div>
+      <div style="font-size:20px;font-weight:700;" id="out-lo">€63.90 / ເດືອນ</div>
+      <div class="why" id="sub-lo">≈ $70 · €14.90 + €3.00/ຫ້ອງ + €0.50/ຫ້ອງ Google</div>
+    </div>
 
     <h2>5. Hotel Ads — ເສຍເງິນ, ພຽງແຕ່ຫຼັງ free links</h2>
     <ul>
@@ -261,6 +279,20 @@
     bEn.addEventListener('click', function(){ show('en',true); });
     bLo.addEventListener('click', function(){ show('lo',true); });
   })();
+</script>
+
+<script>
+  function updCalc(rid, gid, oid, sid, monthWord){
+    var r = parseInt(document.getElementById(rid).value) || 0;
+    var g = document.getElementById(gid).checked;
+    var e = 14.90 + 3.00*r + (g ? 0.50*r : 0);
+    document.getElementById(oid).textContent = '€' + e.toFixed(2) + ' / ' + monthWord;
+    document.getElementById(sid).textContent = '≈ $' + (e*1.09).toFixed(0) + ' · €14.90 + €3.00/room' + (g ? ' + €0.50/room Google' : '');
+  }
+  document.getElementById('rooms-en').addEventListener('input', function(){ updCalc('rooms-en','google-en','out-en','sub-en','month'); });
+  document.getElementById('google-en').addEventListener('change', function(){ updCalc('rooms-en','google-en','out-en','sub-en','month'); });
+  document.getElementById('rooms-lo').addEventListener('input', function(){ updCalc('rooms-lo','google-lo','out-lo','sub-lo','ເດືອນ'); });
+  document.getElementById('google-lo').addEventListener('change', function(){ updCalc('rooms-lo','google-lo','out-lo','sub-lo','ເດືອນ'); });
 </script>
 
 </body>
