@@ -19,11 +19,15 @@
   code{ background:#eef1f7; padding:1px 6px; border-radius:5px; font-size:13px; }
   .tip{ background:#eef4ff; border-left:4px solid var(--acc); border-radius:8px; padding:10px 14px; margin:12px 0; font-size:14px; }
   .warn{ background:#fff6f5; border-left:4px solid var(--bad); border-radius:8px; padding:10px 14px; margin:12px 0; font-size:14px; }
-  .chk{ display:block; margin:7px 0; padding:8px 10px; background:var(--card); border:1px solid var(--line); border-radius:8px; }
-  .chk input{ margin-right:9px; transform:scale(1.2); vertical-align:middle; }
-  .chk span{ vertical-align:middle; }
+  .chk{ display:block; margin:10px 0; padding:8px 10px; background:var(--card); border:1px solid var(--line); border-radius:8px; }
+  .chk input{ margin-right:9px; transform:scale(1.2); vertical-align:top; margin-top:4px; }
+  .chk .txt{ vertical-align:top; display:inline-block; }
+  details{ margin:8px 0 4px 28px; }
+  details summary{ cursor:pointer; color:var(--acc); font-size:13px; font-weight:600; }
+  details .how{ font-size:13px; color:var(--mut); background:#f4f6fb; border-left:3px solid var(--acc); padding:8px 12px; border-radius:6px; margin-top:6px; }
+  .en{ color:#12436b; }
   .foot{ color:var(--mut); font-size:12px; margin-top:36px; border-top:1px solid var(--line); padding-top:8px; }
-  @media print{ body{ background:#fff; } .chk{ break-inside:avoid; } }
+  @media print{ body{ background:#fff; } .chk{ break-inside:avoid; } details{ break-inside:avoid; } }
 </style>
 </head>
 <body>
@@ -31,71 +35,84 @@
 
   <h1>Бриф: что взять у заказчика</h1>
   <p class="meta"><strong>Объект:</strong> 1 гестхаус + 2 хостела, Хуайсай (Bokeo, Лаос)<br>
-  <strong>Для:</strong> внутренний чек-лист Павла — пройтись с заказчицей по пунктам и собрать всё.</p>
+  <strong>Язык:</strong> русский (сверху) + английский перевод ниже каждого пункта.<br>
+  <strong>Использование:</strong> внутренний чек-лист Павла — пройтись с заказчицей по пунктам.</p>
 
-  <div class="tip">Распечатай / открой на телефоне и проходи пункты сверху вниз. Галку ставь, когда получил ответ или доступ.</div>
+  <div class="tip"><strong>Как читать:</strong> синий заголовок-спойлер у пункта — «как это получить, куда зайти». Открываешь его, если чего-то нет у заказчицы на руках.<br>
+  <span class="en">English translation follows each item (below it).</span></div>
 
-  <h2>Часть 1 — Данные и доступы</h2>
-  <p>Что спросить и что получить от заказчицы. По каждому из <strong>3 объектов</strong>.</p>
+  <h2>Часть 1 · Данные и доступы <span class="en">// Part 1 · Data &amp; access</span></h2>
 
-  <h3>Доступы (логины/пароли или «добавь меня менеджером»)</h3>
-  <p class="warn">Лучше НЕ забирать пароли — проси добавить тебя как менеджера/админа, где это возможно. Ниже — где какие роли.</p>
-  <label class="chk"><input type="checkbox"><span>Google Business Profile — есть ли у каждого объекта свой профиль? Какой email владеет? (проси добавить тебя <strong>менеджером</strong>)</span></label>
-  <label class="chk"><input type="checkbox"><span>Booking.com — доступ в экстранет (какой email, добавь менеджером)</span></label>
-  <label class="chk"><input type="checkbox"><span>Agoda — доступ в YCS (какой email)</span></label>
-  <label class="chk"><input type="checkbox"><span>Сайт — кто делает / доступ в WordPress-админку (или контакт того, кто делает)</span></label>
-  <label class="chk"><input type="checkbox"><span>Facebook / Instagram — кто ведёт, доступ к страницам</span></label>
-  <label class="chk"><input type="checkbox"><span>TripAdvisor — есть ли листинги, кто владелец</span></label>
+  <h3>Доступы к кабинетам <span class="en">// Account access</span></h3>
+  <p class="warn">Пароли не забираем — просим добавить тебя <strong>менеджером</strong> (так безопаснее и для неё, и для нас).<br>
+  <span class="en">Don't take passwords — ask to be added as a manager (safer for everyone).</span></p>
 
-  <h3>Данные профиля (для Google + Booking + Agoda)</h3>
-  <label class="chk"><input type="checkbox"><span>Точное название каждого объекта (как на вывеске)</span></label>
-  <label class="chk"><input type="checkbox"><span>Адрес (с геометкой/пином входа) — для каждого</span></label>
-  <label class="chk"><input type="checkbox"><span>Телефон + WhatsApp (один на всё или отдельные?)</span></label>
-  <label class="chk"><input type="checkbox"><span>Часы работы стойки (ресепшн, не «24/7» если не так)</span></label>
-  <label class="chk"><input type="checkbox"><span>Check-in / check-out время</span></label>
-  <label class="chk"><input type="checkbox"><span>Список amenities: Wi-Fi, AC, завтрак, парковка, прачечная, общий зал, кухня, прокат байков/великов, хранение багажа</span></label>
-  <label class="chk"><input type="checkbox"><span>Типы номеров и цены (дормы — цена за койку, приваты — за номер)</span></label>
-  <label class="chk"><input type="checkbox"><span>Наличие общих зон: терраса/крыша, вид на Меконг, кафе</span></label>
-  <label class="chk"><input type="checkbox"><span>Языки персонала (англ? китайский? тайский?)</span></label>
+  <label class="chk"><input type="checkbox"><span class="txt"><strong>Google Business Profile</strong> — есть ли профиль у каждого объекта? Какой email владеет? <span class="en">// Does each property have a profile? Which email owns it?</span><br>
+  <details><summary>Как получить // How to get it</summary><div class="how">Владелец заходит на <code>business.google.com</code> → открывает профиль → «Настройки» → «Руководители и владельцы» → «Добавить» → вводит твой Google-email → роль «Менеджер». Дальше ты получаешь приглашение на почту и принимаешь его. // Owner goes to <code>business.google.com</code> → opens the profile → Settings → Managers → Add → enters your Google email → role «Manager». Accept the invite in your inbox.</div></details></span></label>
 
-  <h3>Услуги и апселлы (что продаём сверх номеров)</h3>
-  <label class="chk"><input type="checkbox"><span>Билеты на slow boat (Хуайсай → Луанг-Прабанг)? Цена, комиссия</span></label>
-  <label class="chk"><input type="checkbox"><span>Автобусные билеты (Чианг Рай / Чианг Май / по Лаосу)</span></label>
-  <label class="chk"><input type="checkbox"><span>Аренда мотобайков / велосипедов — цена за день</span></label>
-  <label class="chk"><input type="checkbox"><span>Трансфер пирс ↔ граница ↔ автовокзал</span></label>
-  <label class="chk"><input type="checkbox"><span>Ранний завтрак-пакет (до отплытия лодки)</span></label>
-  <label class="chk"><input type="checkbox"><span>Хранение багажа на день пересадки</span></label>
+  <label class="chk"><input type="checkbox"><span class="txt"><strong>Agoda</strong> — доступ в YCS (extranet). <span class="en">// YCS (extranet) access.</span><br>
+  <details><summary>Как получить // How to get it</summary><div class="how">Заказчица заходит в <code>ycs.agoda.com</code> → «Настройки» → «Управление пользователями» → «Добавить пользователя» → вводит email и права. // She logs into <code>ycs.agoda.com</code> → Settings → User management → Add user → enters your email + permissions.</div></details></span></label>
 
-  <h3>Организационное</h3>
-  <label class="chk"><input type="checkbox"><span>Одно контактное лицо (WhatsApp) для быстрых ответов — кто это</span></label>
-  <label class="chk"><input type="checkbox"><span>Логины/email, которыми владеет клиент (для аккаунтов Google/FB)</span></label>
+  <label class="chk"><input type="checkbox"><span class="txt"><strong>Сайт</strong> — кто делает, доступ в админку (или контакт этого человека). <span class="en">// Who builds the site, admin access (or that person's contact).</span><br>
+  <details><summary>Как получить // How to get it</summary><div class="how">Если WordPress: админка обычно по адресу <code>сайт/wp-admin</code> — попросить создать тебе пользователя («Пользователи» → «Добавить»). Если сайт делает подрядчик — взять просто его контакт в WhatsApp, задачи сайта отдаём ему. // WordPress: admin is usually at <code>site/wp-admin</code> — ask for a user account (Users → Add New). If a contractor builds it, just take their WhatsApp contact and route site tasks to them.</div></details></span></label>
 
-  <h2>Часть 2 — Фото</h2>
-  <p>Фото снимаешь ты сам. Здесь — что нужно узнать заранее, чтобы не пересъёмывать.</p>
+  <label class="chk"><input type="checkbox"><span class="txt"><strong>Facebook / Instagram</strong> — кто ведёт, доступ к страницам. <span class="en">// Who runs them, page access.</span><br>
+  <details><summary>Как получить // How to get it</summary><div class="how">Со страницы FB → «Настройки страницы» → «Права» → «Доступ к странице» → добавить твой FB. Instagram привязан к FB — права идут через ту же страницу. // FB page → Page settings → Access → add your FB. Instagram is linked via the same FB page.</div></details></span></label>
 
-  <h3>Какую картинку хочет заказчица</h3>
-  <label class="chk"><input type="checkbox"><span>Светлая и яркая / тёплая и уютная / чистая и минималистичная — что ближе?</span></label>
-  <label class="chk"><input type="checkbox"><span>Попросить <strong>5–10 примеров фото, которые нравятся</strong> (ссылки или картинки в чат)</span></label>
-  <label class="chk"><input type="checkbox"><span>Показать, что <strong>НЕ</strong> нравится (чтобы отсечь стиль)</span></label>
+  <label class="chk"><input type="checkbox"><span class="txt"><strong>TripAdvisor</strong> — есть ли листинги, кто владелец. <span class="en">// Are listings live, who owns them.</span><br>
+  <details><summary>Как получить // How to get it</summary><div class="how">Заказчица ищет свой объект на <code>tripadvisor.com</code> → кнопка «Это ваше заведение?» → регистрируется как владелец (Management Centre). // She finds the property on <code>tripadvisor.com</code> → «Claim your business» → registers as owner (Management Centre).</div></details></span></label>
 
-  <h3>Кто гость (ЦА) — под кого снимаем</h3>
-  <label class="chk"><input type="checkbox"><span>Западные бэкпекеры / пары / семьи / китайские тургруппы / тайцы — кто основной?</span></label>
-  <label class="chk"><input type="checkbox"><span>Что для них решающее в фото: розетки у койки, чистота санузлов, вид на реку, общие зоны?</span></label>
+  <h3>Данные профиля <span class="en">// Profile data</span></h3>
+  <label class="chk"><input type="checkbox"><span class="txt">Точное название каждого объекта (как на вывеске). <span class="en">// Exact name of each property (as on the sign).</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Адрес с геометкой/пином входа — для каждого. <span class="en">// Address with the entrance pin — for each.</span><br>
+  <details><summary>Как получить // How to get it</summary><div class="how">Открыть <code>maps.google.com</code> → найти объект → правый клик по входу → «Широта/долгота» — скопировать координаты. Или просто сфотографировать вход на месте при съёмке. // Open <code>maps.google.com</code> → find property → right-click the entrance → copy coordinates. Or just photograph the entrance on site.</div></details></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Телефон + WhatsApp (один на всё или отдельные). <span class="en">// Phone + WhatsApp (one shared or separate).</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Часы работы стойки (ресепшн, не «24/7» если не так). <span class="en">// Front-desk hours (not «24/7» unless true).</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Check-in / check-out. <span class="en">// Check-in / check-out times.</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Amenities: Wi-Fi, AC, завтрак, парковка, прачечная, общий зал, кухня, прокат байков/великов, хранение багажа. <span class="en">// Amenities: Wi-Fi, AC, breakfast, parking, laundry, common room, kitchen, bike/moto rental, luggage storage.</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Типы номеров и цены (дормы — за койку, приваты — за номер). <span class="en">// Room types and prices (dorms per bunk, privates per room).</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Общие зоны: терраса/крыша, вид на Меконг, кафе. <span class="en">// Common areas: terrace/rooftop, Mekong view, café.</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Языки персонала (англ? китайский? тайский?). <span class="en">// Staff languages (EN? Chinese? Thai?).</span></span></label>
 
-  <h3>Что снимать (по объекту)</h3>
-  <p>Для <strong>каждого</strong> объекта — один сет ~25–40 фото + короткое видео-обход. Одинаковые фото пойдут в Google, Booking, Agoda, TripAdvisor.</p>
+  <h3>Услуги и апселлы <span class="en">// Services &amp; upsells</span></h3>
+  <label class="chk"><input type="checkbox"><span class="txt">Билеты на slow boat (Хуайсай → Луанг-Прабанг), цена, комиссия. <span class="en">// Slow-boat tickets (Huay Xai → Luang Prabang), price, commission.</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Автобусные билеты (Чианг Рай / Чианг Май / по Лаосу). <span class="en">// Bus tickets (Chiang Rai / Chiang Mai / within Laos).</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Прокат мотобайков / велосипедов — цена за день. <span class="en">// Moto / bicycle rental — price per day.</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Трансфер пирс ↔ граница ↔ автовокзал. <span class="en">// Transfer pier ↔ border ↔ bus station.</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Ранний завтрак-пакет (до отплытия). <span class="en">// Early breakfast pack (before the boat leaves).</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Хранение багажа на день пересадки. <span class="en">// Luggage storage on transit day.</span></span></label>
+
+  <h3>Организационное <span class="en">// Logistics</span></h3>
+  <label class="chk"><input type="checkbox"><span class="txt">Одно контактное лицо (WhatsApp) для быстрых ответов — кто это. <span class="en">// One contact person (WhatsApp) for quick answers — who.</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Email, которыми владеет клиент (для Google/FB аккаунтов). <span class="en">// Emails the client owns (for Google/FB accounts).</span></span></label>
+
+  <h2>Часть 2 · Фото <span class="en">// Part 2 · Photos</span></h2>
+  <p>Фото снимаешь ты сам. Узнать заранее — чтобы не пересъёмывать. <span class="en">// You shoot the photos. Find out ahead to avoid re-shoots.</span></p>
+
+  <h3>Какую картинку хочет <span class="en">// What look she wants</span></h3>
+  <label class="chk"><input type="checkbox"><span class="txt">Светлая и яркая / тёплая и уютная / чистая и минималистичная — что ближе? <span class="en">// Bright &amp; airy / warm &amp; cosy / clean &amp; minimal — which?</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Попросить <strong>5–10 примеров фото, которые нравятся</strong> (ссылки или картинки в чат). <span class="en">// Ask for <strong>5–10 example photos she likes</strong> (links or images in chat).</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Что <strong>НЕ</strong> нравится (отсечь стиль). <span class="en">// What she does <strong>NOT</strong> like (to rule it out).</span></span></label>
+
+  <h3>Кто гость (ЦА) <span class="en">// Who the guest is (audience)</span></h3>
+  <label class="chk"><input type="checkbox"><span class="txt">Западные бэкпекеры / пары / семьи / китайские группы / тайцы — кто основной? <span class="en">// Western backpackers / couples / families / Chinese groups / Thais — who is main?</span></span></label>
+  <label class="chk"><input type="checkbox"><span class="txt">Что для них решающее: розетки у койки, чистота санузлов, вид на реку, общие зоны? <span class="en">// What matters to them: sockets by bunks, clean bathrooms, river view, common areas?</span></span></label>
+
+  <h3>Что снимать (по объекту) <span class="en">// What to shoot (per property)</span></h3>
+  <p>Каждый объект — ~25–40 фото + короткое видео-обход. Те же фото в Google, Booking, Agoda, TripAdvisor. <span class="en">// Each property: ~25–40 photos + a short walk-through video. Same photos to Google, Booking, Agoda, TripAdvisor.</span></p>
   <ul>
-    <li>фасад/вход + вывеска (обложка),</li>
-    <li>номер/койка (розетки, шкафчики, вид из окна),</li>
-    <li>санузлы (чистота — главный страх гостя),</li>
-    <li>общие зоны (зал, кухня, терраса/крыша, вид на Меконг),</li>
-    <li>завтрак/кафе если есть,</li>
-    <li>локация: дорога до пирса, до границы, парковка.</li>
+    <li>фасад/вход + вывеска (обложка) <span class="en">// facade/entrance + sign (cover)</span></li>
+    <li>номер/койка (розетки, шкафчики, вид из окна) <span class="en">// room/bunk (sockets, lockers, view)</span></li>
+    <li>санузлы (чистота — главный страх) <span class="en">// bathrooms (cleanliness is the top fear)</span></li>
+    <li>общие зоны (зал, кухня, терраса/крыша, вид на Меконг) <span class="en">// common areas (lounge, kitchen, terrace/rooftop, Mekong view)</span></li>
+    <li>завтрак/кафе если есть <span class="en">// breakfast/café if any</span></li>
+    <li>локация: дорога до пирса, до границы, парковка <span class="en">// location: road to pier, to border, parking</span></li>
   </ul>
 
-  <div class="tip"><strong>Договориться заранее:</strong> когда снимать (дневной свет), в каком порядке объекты, будут ли номера свободны/прибраны, и пустит ли заказчица снимать без людей в кадре.</div>
+  <div class="tip"><strong>Договориться заранее:</strong> когда снимать (дневной свет), порядок объектов, свободны ли и прибраны ли номера, пустит ли снимать без людей в кадре.<br>
+  <span class="en"><strong>Agree ahead:</strong> when to shoot (daylight), the order of properties, whether rooms are free/clean, and shooting with no people in frame.</span></div>
 
-  <p class="foot">DirectGuest · Декабрь 2026 · внутренний чек-лист, не для передачи клиенту.</p>
+  <p class="foot">DirectGuest · Декабрь 2026 · внутренний чек-лист, не для передачи клиенту // internal checklist, not for the client's eyes.</p>
 </div>
 </body>
 </html>
