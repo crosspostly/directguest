@@ -12,25 +12,25 @@
   h1{ font-size:22px; margin:4px 0 2px; }
   .meta{ color:var(--mut); font-size:14px; margin:0 0 8px; }
   h2{ font-size:19px; margin:28px 0 12px; padding-top:8px; border-top:2px solid var(--line); }
-  h3{ font-size:15px; margin:14px 0 6px; }
+  h3{ font-size:15px; margin:16px 0 6px; }
   p{ margin:8px 0; }
   ul,ol{ margin:8px 0; padding-left:22px; }
   li{ margin:6px 0; }
   code{ background:#eef1f7; padding:1px 6px; border-radius:5px; font-size:13px; }
   .tip{ background:#eef4ff; border-left:4px solid var(--acc); border-radius:8px; padding:10px 14px; margin:12px 0; font-size:14px; }
   .warn{ background:#fff6f5; border-left:4px solid var(--bad); border-radius:8px; padding:10px 14px; margin:12px 0; font-size:14px; }
-  .chk{ display:block; margin:12px 0; padding:10px 12px; background:var(--card); border:1px solid var(--line); border-radius:8px; }
-  .chk input{ margin-right:10px; transform:scale(1.2); vertical-align:top; margin-top:5px; }
-  .chk .txt{ vertical-align:top; display:inline-block; }
-  .en{ font-weight:600; font-size:16px; }
-  .ru{ display:block; color:var(--mut); font-size:13px; margin-top:3px; }
-  .ru::before{ content:""; }
-  details{ margin:7px 0 0 26px; }
+  .q{ margin:14px 0; padding:10px 12px; background:var(--card); border:1px solid var(--line); border-radius:8px; }
+  .q .en{ font-weight:600; font-size:16px; display:block; }
+  .q .ru{ display:block; color:var(--mut); font-size:13px; margin:2px 0 6px; }
+  .opt{ display:block; margin:5px 0 5px 6px; }
+  .opt input{ margin-right:8px; transform:scale(1.12); vertical-align:middle; }
+  .opt span{ vertical-align:middle; }
+  details{ margin:8px 0 2px; }
   details summary{ cursor:pointer; color:var(--acc); font-size:13px; font-weight:600; }
   details .how{ font-size:13px; color:var(--mut); background:#f4f6fb; border-left:3px solid var(--acc); padding:8px 12px; border-radius:6px; margin-top:6px; }
   details .how .ru{ font-size:12.5px; }
   .foot{ color:var(--mut); font-size:12px; margin-top:36px; border-top:1px solid var(--line); padding-top:8px; }
-  @media print{ body{ background:#fff; } .chk{ break-inside:avoid; } details{ break-inside:avoid; } }
+  @media print{ body{ background:#fff; } .q{ break-inside:avoid; } details{ break-inside:avoid; } }
 </style>
 </head>
 <body>
@@ -38,11 +38,11 @@
 
   <h1>Brief — what we need from the client</h1>
   <p class="meta"><strong>Property:</strong> 1 guesthouse + 2 hostels, Huay Xai (Bokeo, Laos)<br>
-  <strong>Use:</strong> Pavel's internal checklist — go through it with the client item by item.<br>
-  <span style="color:var(--mut)">Каждый пункт — крупно на английском, под ним мелко расшифровка для меня на русском.</span></p>
+  <strong>Use:</strong> Pavel's internal checklist — go through it with the client.<br>
+  <span style="color:var(--mut)">Каждый пункт крупно на английском, под ним мелко — моя расшифровка. Там, где вопрос с выбором — варианты ответа.</span></p>
 
-  <div class="tip"><strong>How to read:</strong> each item in English (bold), with the Russian explanation in small text below it. Open the blue line «How to get it» when the client doesn't have something on hand — it says where to go.<br>
-  <span class="ru">Как читать: пункт крупно на английском, мелким — моя расшифровка. Синяя строчка «How to get it» — куда зайти, если у заказчицы чего-то нет.</span></div>
+  <div class="tip"><strong>How to read:</strong> each item in English (bold), Russian explanation in small text below. «How to get it» = where to go if the client doesn't have it on hand.<br>
+  <span class="ru">Как читать: пункт крупно на английском, мелким — расшифровка. Где выбор — отмечаем вариант. Синяя строчка «How to get it» — куда зайти.</span></div>
 
   <h2>Part 1 · Data &amp; access</h2>
   <p class="ru">Часть 1 · Данные и доступы.</p>
@@ -51,91 +51,228 @@
   <p class="warn"><strong>Don't take passwords — ask to be added as a manager.</strong> Safer for the client and for us.<br>
   <span class="ru">Пароли не забираем — просим добавить меня менеджером.</span></p>
 
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Google Business Profile — does each property have its own profile? Which email owns it?</span><br>
-  <span class="ru">Есть ли у каждого из 3 объектов свой профиль в Google, и какой email им владеет.</span><br>
-  <details><summary>How to get it</summary><div class="how">Owner opens <a href="https://business.google.com" target="_blank"><code>business.google.com</code></a> → the profile → Settings → Managers → Add → enters your Google email → role «Manager». Accept the invite in your inbox.<br>
-  <span class="ru">Владелец: <a href="https://business.google.com" target="_blank">business.google.com</a> → профиль → Настройки → Руководители и владельцы → Добавить → мой Google-email, роль «Менеджер». Я принимаю приглашение на почте.</span></div></details></span></label>
+  <div class="q">
+    <span class="en">Google Business Profile — does each property have its own profile? Which email owns it?</span>
+    <span class="ru">Есть ли у каждого из 3 объектов свой профиль в Google, и какой email им владеет.</span>
+    <label class="opt"><input type="radio" name="gbp" value="yes"><span>Yes — all 3 have profiles <span class="ru">Да, у всех 3 есть</span></span></label>
+    <label class="opt"><input type="radio" name="gbp" value="some"><span>Some have, some don't <span class="ru">Есть у части</span></span></label>
+    <label class="opt"><input type="radio" name="gbp" value="none"><span>No profiles yet — we'll create them <span class="ru">Профилей нет — создаём</span></span></label>
+    <details><summary>How to get it</summary><div class="how">Owner opens <a href="https://business.google.com" target="_blank"><code>business.google.com</code></a> → the profile → Settings → Managers → Add → your Google email → «Manager». Accept the invite in your inbox.<br>
+    <span class="ru">Владелец: <a href="https://business.google.com" target="_blank">business.google.com</a> → Настройки → Руководители → Добавить → мой email, роль «Менеджер». Я принимаю приглашение.</span></div></details>
+  </div>
 
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Booking.com — extranet access.</span><br>
-  <span class="ru">Доступ в экстранет Booking (если Booking актуален — иначе пропускаем).</span><br>
-  <details><summary>How to get it</summary><div class="how">She logs into <a href="https://admin.booking.com" target="_blank"><code>admin.booking.com</code></a> → User management → Add user → your email + permissions.<br>
-  <span class="ru">Она: <a href="https://admin.booking.com" target="_blank">admin.booking.com</a> → Управление пользователями → Добавить → мой email + права.</span></div></details></span></label>
+  <div class="q">
+    <span class="en">Booking.com — extranet access.</span>
+    <span class="ru">Доступ в экстранет Booking (если Booking актуален — иначе пропускаем).</span>
+    <label class="opt"><input type="radio" name="bkg" value="yes"><span>Yes, we use Booking <span class="ru">Да, Booking актуален</span></span></label>
+    <label class="opt"><input type="radio" name="bkg" value="no"><span>No, skip it <span class="ru">Нет, пропускаем</span></span></label>
+    <details><summary>How to get it</summary><div class="how">She logs into <a href="https://admin.booking.com" target="_blank"><code>admin.booking.com</code></a> → User management → Add user → your email + permissions.<br>
+    <span class="ru">Она: <a href="https://admin.booking.com" target="_blank">admin.booking.com</a> → Управление пользователями → Добавить → мой email + права.</span></div></details>
+  </div>
 
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Agoda — YCS (extranet) access.</span><br>
-  <span class="ru">Доступ в кабинет Agoda (YCS).</span><br>
-  <details><summary>How to get it</summary><div class="how">She logs into <a href="https://ycs.agoda.com" target="_blank"><code>ycs.agoda.com</code></a> → Settings → User management → Add user → your email + permissions.<br>
-  <span class="ru">Она: <a href="https://ycs.agoda.com" target="_blank">ycs.agoda.com</a> → Настройки → Управление пользователями → Добавить → мой email + права.</span></div></details></span></label>
+  <div class="q">
+    <span class="en">Agoda — YCS (extranet) access.</span>
+    <span class="ru">Доступ в кабинет Agoda (YCS).</span>
+    <label class="opt"><input type="radio" name="agoda" value="yes"><span>Yes, we use Agoda <span class="ru">Да, Agoda актуален</span></span></label>
+    <label class="opt"><input type="radio" name="agoda" value="no"><span>No, skip it <span class="ru">Нет, пропускаем</span></span></label>
+    <details><summary>How to get it</summary><div class="how">She logs into <a href="https://ycs.agoda.com" target="_blank"><code>ycs.agoda.com</code></a> → Settings → User management → Add user → your email.<br>
+    <span class="ru">Она: <a href="https://ycs.agoda.com" target="_blank">ycs.agoda.com</a> → Настройки → Управление пользователями → Добавить → мой email.</span></div></details>
+  </div>
 
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Website — who builds it, admin access (or that person's contact).</span><br>
-  <span class="ru">Кто делает сайт и есть ли доступ в админку (или контакт этого человека).</span><br>
-  <details><summary>How to get it</summary><div class="how">WordPress: admin is usually at <code>site/wp-admin</code> — ask for a user account (Users → Add New). If a contractor builds it, just take their WhatsApp contact and route site tasks to them.<br>
-  <span class="ru">WordPress: админка обычно <code>сайт/wp-admin</code> — попросить создать мне пользователя. Если сайт делает подрядчик — взять его WhatsApp, задачи сайта отдаём ему.</span></div></details></span></label>
+  <div class="q">
+    <span class="en">Website — who builds it, admin access (or that person's contact).</span>
+    <span class="ru">Кто делает сайт и есть ли доступ в админку (или контакт этого человека).</span>
+    <label class="opt"><input type="radio" name="site" value="wp"><span>WordPress — I'll get admin access <span class="ru">WordPress — получим доступ</span></span></label>
+    <label class="opt"><input type="radio" name="site" value="contractor"><span>A contractor builds it — I'll take their contact <span class="ru">Сайт делает подрядчик — беру его контакт</span></span></label>
+    <label class="opt"><input type="radio" name="site" value="none"><span>No website yet <span class="ru">Сайта пока нет</span></span></label>
+    <details><summary>How to get it</summary><div class="how">WordPress: admin is usually at <code>site/wp-admin</code> — ask for a user account (Users → Add New). If a contractor builds it, take their WhatsApp and route site tasks to them.<br>
+    <span class="ru">WordPress: админка обычно <code>сайт/wp-admin</code> — попросить создать мне пользователя. Если подрядчик — взять его WhatsApp.</span></div></details>
+  </div>
 
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Facebook / Instagram — who runs them, page access.</span><br>
-  <span class="ru">Кто ведёт соцсети и доступ к страницам.</span><br>
-  <details><summary>How to get it</summary><div class="how">FB page → Page settings → Access → add your FB. Instagram is linked via the same FB page.<br>
-  <span class="ru">Страница FB → Настройки страницы → Доступ → добавить мой FB. Instagram привязан через ту же страницу.</span></div></details></span></label>
+  <div class="q">
+    <span class="en">Facebook / Instagram — who runs them, page access.</span>
+    <span class="ru">Кто ведёт соцсети и доступ к страницам.</span>
+    <label class="opt"><input type="radio" name="social" value="yes"><span>Yes, we have FB/IG <span class="ru">Есть FB/IG</span></span></label>
+    <label class="opt"><input type="radio" name="social" value="no"><span>No social yet <span class="ru">Пока нет</span></span></label>
+    <details><summary>How to get it</summary><div class="how">FB page → Page settings → Access → add your FB. Instagram is linked via the same FB page.<br>
+    <span class="ru">Страница FB → Настройки страницы → Доступ → добавить мой FB. Instagram привязан через ту же страницу.</span></div></details>
+  </div>
 
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">TripAdvisor — are listings live, who owns them.</span><br>
-  <span class="ru">Есть ли листинги на TripAdvisor и кто их владелец.</span><br>
-  <details><summary>How to get it</summary><div class="how">She finds the property on <a href="https://www.tripadvisor.com" target="_blank"><code>tripadvisor.com</code></a> → «Claim your business» → registers as owner (Management Centre).<br>
-  <span class="ru">Она ищет объект на <a href="https://www.tripadvisor.com" target="_blank">tripadvisor.com</a> → «Это ваше заведение?» → регистрируется как владелец.</span></div></details></span></label>
+  <div class="q">
+    <span class="en">TripAdvisor — are listings live, who owns them.</span>
+    <span class="ru">Есть ли листинги на TripAdvisor и кто их владелец.</span>
+    <label class="opt"><input type="radio" name="ta" value="yes"><span>Yes, we're listed <span class="ru">Да, есть листинги</span></span></label>
+    <label class="opt"><input type="radio" name="ta" value="no"><span>No / don't know <span class="ru">Нет / не знаем</span></span></label>
+    <details><summary>How to get it</summary><div class="how">She finds the property on <a href="https://www.tripadvisor.com" target="_blank"><code>tripadvisor.com</code></a> → «Claim your business» → registers as owner.<br>
+    <span class="ru">Она ищет объект на <a href="https://www.tripadvisor.com" target="_blank">tripadvisor.com</a> → «Это ваше заведение?» → регистрируется как владелец.</span></div></details>
+  </div>
 
   <h3>Profile data</h3>
   <p class="ru">Данные для заполнения профиля.</p>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Exact name of each property (as on the sign).</span><br><span class="ru">Точное название каждого объекта, как на вывеске.</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Address with the entrance pin — for each property.</span><br>
-  <span class="ru">Адрес + геометка/пин входа, для каждого.</span><br>
-  <details><summary>How to get it</summary><div class="how">Open <a href="https://maps.google.com" target="_blank"><code>maps.google.com</code></a> → find the property → right-click the entrance → copy the coordinates. Or photograph the entrance on site.<br>
-  <span class="ru"><a href="https://maps.google.com" target="_blank">maps.google.com</a> → найти объект → правый клик по входу → скопировать координаты. Либо сфотографировать вход при съёмке.</span></div></details></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Phone + WhatsApp (one shared or separate).</span><br><span class="ru">Телефон и WhatsApp — один на всё или отдельные.</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Front-desk hours (not «24/7» unless true).</span><br><span class="ru">Часы работы стойки, без «24/7» если это не так.</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Check-in / check-out times.</span><br><span class="ru">Время чек-ин / чек-аут.</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Amenities: Wi-Fi, AC, breakfast, parking, laundry, common room, kitchen, bike/moto rental, luggage storage.</span><br><span class="ru">Amenities: Wi-Fi, кондиционер, завтрак, парковка, прачечная, общий зал, кухня, прокат байков/великов, хранение багажа.</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Room types and prices (dorms per bunk, privates per room).</span><br><span class="ru">Типы номеров и цены: дормы — за койку, приваты — за номер.</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Common areas: terrace/rooftop, Mekong view, café.</span><br><span class="ru">Общие зоны: терраса/крыша, вид на Меконг, кафе.</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Staff languages (EN? Chinese? Thai?).</span><br><span class="ru">Языки персонала: английский, китайский, тайский?</span></span></label>
+  <div class="q">
+    <span class="en">Exact name of each property (as on the sign).</span>
+    <span class="ru">Точное название каждого объекта, как на вывеске.</span>
+    <label class="opt"><input type="text" placeholder="Name 1 / Name 2 / Name 3" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;margin-top:4px;"></label>
+  </div>
+  <div class="q">
+    <span class="en">Address with the entrance pin — for each property.</span>
+    <span class="ru">Адрес + геометка/пин входа, для каждого.</span>
+    <details><summary>How to get it</summary><div class="how">Open <a href="https://maps.google.com" target="_blank"><code>maps.google.com</code></a> → find the property → right-click the entrance → copy coordinates. Or photograph the entrance on site.<br>
+    <span class="ru"><a href="https://maps.google.com" target="_blank">maps.google.com</a> → найти объект → правый клик по входу → скопировать координаты. Либо сфотографировать вход при съёмке.</span></div></details>
+  </div>
+  <div class="q">
+    <span class="en">Phone + WhatsApp (one shared or separate).</span>
+    <span class="ru">Телефон и WhatsApp — один на всё или отдельные.</span>
+    <label class="opt"><input type="radio" name="phone" value="one"><span>One number for all 3 <span class="ru">Один на всё</span></span></label>
+    <label class="opt"><input type="radio" name="phone" value="sep"><span>Separate per property <span class="ru">Отдельные</span></span></label>
+  </div>
+  <div class="q">
+    <span class="en">Front-desk hours (not «24/7» unless true).</span>
+    <span class="ru">Часы работы стойки, без «24/7» если это не так.</span>
+    <label class="opt"><input type="text" placeholder="Hh:mm–Hh:mm" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;margin-top:4px;"></label>
+  </div>
+  <div class="q">
+    <span class="en">Check-in / check-out times.</span>
+    <span class="ru">Время чек-ин / чек-аут.</span>
+    <label class="opt"><input type="text" placeholder="Check-in / check-out" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;margin-top:4px;"></label>
+  </div>
+  <div class="q">
+    <span class="en">Amenities: Wi-Fi, AC, breakfast, parking, laundry, common room, kitchen, bike/moto rental, luggage storage.</span>
+    <span class="ru">Отмечаем, что есть (можно несколько).</span>
+    <label class="opt"><input type="checkbox"><span>Wi-Fi</span></label>
+    <label class="opt"><input type="checkbox"><span>Air conditioning</span></label>
+    <label class="opt"><input type="checkbox"><span>Breakfast</span></label>
+    <label class="opt"><input type="checkbox"><span>Parking</span></label>
+    <label class="opt"><input type="checkbox"><span>Laundry</span></label>
+    <label class="opt"><input type="checkbox"><span>Common room</span></label>
+    <label class="opt"><input type="checkbox"><span>Kitchen</span></label>
+    <label class="opt"><input type="checkbox"><span>Bike/moto rental</span></label>
+    <label class="opt"><input type="checkbox"><span>Luggage storage</span></label>
+  </div>
+  <div class="q">
+    <span class="en">Room types and prices (dorms per bunk, privates per room).</span>
+    <span class="ru">Типы номеров и цены.</span>
+    <label class="opt"><input type="text" placeholder="e.g. Dorm 60k kip · Private 180k kip" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;margin-top:4px;"></label>
+  </div>
+  <div class="q">
+    <span class="en">Common areas: terrace/rooftop, Mekong view, café.</span>
+    <span class="ru">Общие зоны (можно несколько).</span>
+    <label class="opt"><input type="checkbox"><span>Terrace / rooftop</span></label>
+    <label class="opt"><input type="checkbox"><span>Mekong view</span></label>
+    <label class="opt"><input type="checkbox"><span>Café</span></label>
+  </div>
+  <div class="q">
+    <span class="en">Staff languages.</span>
+    <span class="ru">Языки персонала (можно несколько).</span>
+    <label class="opt"><input type="checkbox"><span>English</span></label>
+    <label class="opt"><input type="checkbox"><span>Chinese</span></label>
+    <label class="opt"><input type="checkbox"><span>Thai</span></label>
+    <label class="opt"><input type="checkbox"><span>Lao / other</span></label>
+  </div>
 
   <h3>Services &amp; upsells</h3>
-  <p class="ru">Услуги и апселлы.</p>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Slow-boat tickets (Huay Xai → Luang Prabang), price, commission.</span><br><span class="ru">Билеты на slow boat, цена и комиссия.</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Bus tickets (Chiang Rai / Chiang Mai / within Laos).</span><br><span class="ru">Автобусные билеты: Чианг Рай / Чианг Май / по Лаосу.</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Moto / bicycle rental — price per day.</span><br><span class="ru">Прокат мотобайков / велосипедов — цена за день.</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Transfer pier ↔ border ↔ bus station.</span><br><span class="ru">Трансфер пирс ↔ граница ↔ автовокзал.</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Early breakfast pack (before the boat leaves).</span><br><span class="ru">Ранний завтрак-пакет до отплытия.</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Luggage storage on transit day.</span><br><span class="ru">Хранение багажа на день пересадки.</span></span></label>
+  <p class="ru">Услуги и апселлы (отмечаем, что есть).</p>
+  <div class="q">
+    <span class="en">Slow-boat tickets (Huay Xai → Luang Prabang), price, commission.</span>
+    <span class="ru">Билеты на slow boat, цена и комиссия.</span>
+    <label class="opt"><input type="checkbox"><span>We sell them <span class="ru">Продаём</span></span></label>
+    <label class="opt"><input type="text" placeholder="Price / commission" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;margin-top:4px;"></label>
+  </div>
+  <div class="q">
+    <span class="en">Bus tickets (Chiang Rai / Chiang Mai / within Laos).</span>
+    <span class="ru">Автобусные билеты.</span>
+    <label class="opt"><input type="checkbox"><span>We sell them <span class="ru">Продаём</span></span></label>
+  </div>
+  <div class="q">
+    <span class="en">Moto / bicycle rental — price per day.</span>
+    <span class="ru">Прокат мотобайков / велосипедов — цена за день.</span>
+    <label class="opt"><input type="checkbox"><span>We offer it <span class="ru">Есть</span></span></label>
+    <label class="opt"><input type="text" placeholder="Moto / bicycle price" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;margin-top:4px;"></label>
+  </div>
+  <div class="q">
+    <span class="en">Transfer pier ↔ border ↔ bus station.</span>
+    <span class="ru">Трансфер пирс ↔ граница ↔ автовокзал.</span>
+    <label class="opt"><input type="checkbox"><span>We offer it <span class="ru">Есть</span></span></label>
+  </div>
+  <div class="q">
+    <span class="en">Early breakfast pack (before the boat leaves).</span>
+    <span class="ru">Ранний завтрак-пакет до отплытия.</span>
+    <label class="opt"><input type="checkbox"><span>We offer it <span class="ru">Есть</span></span></label>
+  </div>
+  <div class="q">
+    <span class="en">Luggage storage on transit day.</span>
+    <span class="ru">Хранение багажа на день пересадки.</span>
+    <label class="opt"><input type="checkbox"><span>We offer it <span class="ru">Есть</span></span></label>
+  </div>
 
   <h3>Logistics</h3>
   <p class="ru">Организационное.</p>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">One contact person (WhatsApp) for quick answers — who.</span><br><span class="ru">Одно контактное лицо в WhatsApp для быстрых ответов.</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Emails the client owns (for Google/FB accounts).</span><br><span class="ru">Email, которыми владеет клиент (для аккаунтов Google/FB).</span></span></label>
+  <div class="q">
+    <span class="en">One contact person (WhatsApp) for quick answers — who.</span>
+    <span class="ru">Одно контактное лицо в WhatsApp.</span>
+    <label class="opt"><input type="text" placeholder="Name + number" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;margin-top:4px;"></label>
+  </div>
+  <div class="q">
+    <span class="en">Emails the client owns (for Google/FB accounts).</span>
+    <span class="ru">Email, которыми владеет клиент.</span>
+    <label class="opt"><input type="text" placeholder="email@…" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;margin-top:4px;"></label>
+  </div>
 
   <h2>Part 2 · Photos</h2>
   <p class="ru">Фото снимаю я сам; узнать заранее, чтобы не переснимать.</p>
 
   <h3>What look she wants</h3>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Bright &amp; airy / warm &amp; cosy / clean &amp; minimal — which?</span><br><span class="ru">Светлая и яркая / тёплая и уютная / чистая и минималистичная — что ближе?</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Ask for 5–10 example photos she likes (links or images in chat).</span><br><span class="ru">Попросить 5–10 примеров фото, которые нравятся.</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">What she does NOT like (to rule it out).</span><br><span class="ru">Что не нравится — отсечь стиль.</span></span></label>
+  <div class="q">
+    <span class="en">Which style?</span>
+    <span class="ru">Какую картинку хочет.</span>
+    <label class="opt"><input type="radio" name="style" value="bright"><span>Bright &amp; airy <span class="ru">Светлая и яркая</span></span></label>
+    <label class="opt"><input type="radio" name="style" value="warm"><span>Warm &amp; cosy <span class="ru">Тёплая и уютная</span></span></label>
+    <label class="opt"><input type="radio" name="style" value="minimal"><span>Clean &amp; minimal <span class="ru">Чистая и минималистичная</span></span></label>
+  </div>
+  <div class="q">
+    <span class="en">Send 5–10 example photos she likes (links or images in chat).</span>
+    <span class="ru">Попросить примеры фото, которые нравятся.</span>
+    <label class="opt"><input type="text" placeholder="Paste links here" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;margin-top:4px;"></label>
+  </div>
+  <div class="q">
+    <span class="en">Any style she does NOT like?</span>
+    <span class="ru">Что не нравится — отсечь стиль.</span>
+    <label class="opt"><input type="text" placeholder="e.g. too dark, too clinical…" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;margin-top:4px;"></label>
+  </div>
 
   <h3>Who the guest is (audience)</h3>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">Western backpackers / couples / families / Chinese groups / Thais — who is main?</span><br><span class="ru">Кто основной гость: бэкпекеры, пары, семьи, китайские группы, тайцы?</span></span></label>
-  <label class="chk"><input type="checkbox"><span class="txt"><span class="en">What matters to them: sockets by bunks, clean bathrooms, river view, common areas?</span><br><span class="ru">Что решающее: розетки у койки, чистота санузлов, вид на реку, общие зоны?</span></span></label>
+  <div class="q">
+    <span class="en">Who is the main guest?</span>
+    <span class="ru">Кто основной гость (можно несколько).</span>
+    <label class="opt"><input type="checkbox"><span>Western backpackers <span class="ru">Западные бэкпекеры</span></span></label>
+    <label class="opt"><input type="checkbox"><span>Couples <span class="ru">Пары</span></span></label>
+    <label class="opt"><input type="checkbox"><span>Families <span class="ru">Семьи</span></span></label>
+    <label class="opt"><input type="checkbox"><span>Chinese groups <span class="ru">Китайские группы</span></span></label>
+    <label class="opt"><input type="checkbox"><span>Thai day-trippers <span class="ru">Тайцы</span></span></label>
+  </div>
+  <div class="q">
+    <span class="en">What matters most to them in photos?</span>
+    <span class="ru">Что решающее в фото (можно несколько).</span>
+    <label class="opt"><input type="checkbox"><span>Sockets by bunks <span class="ru">Розетки у койки</span></span></label>
+    <label class="opt"><input type="checkbox"><span>Clean bathrooms <span class="ru">Чистота санузлов</span></span></label>
+    <label class="opt"><input type="checkbox"><span>River view <span class="ru">Вид на реку</span></span></label>
+    <label class="opt"><input type="checkbox"><span>Common areas <span class="ru">Общие зоны</span></span></label>
+  </div>
 
   <h3>What to shoot (per property)</h3>
   <p><span class="en">Each property: ~25–40 photos + a short walk-through video. Same photos to Google, Booking, Agoda, TripAdvisor.</span><br>
-  <span class="ru">Каждый объект: ~25–40 фото + короткое видео-обход. Те же фото в Google, Booking, Agoda, TripAdvisor.</span></p>
+  <span class="ru">Каждый объект: ~25–40 фото + видео-обход. Те же фото в Google, Booking, Agoda, TripAdvisor.</span></p>
   <ul>
     <li><span class="en">facade/entrance + sign (cover)</span> <span class="ru">— фасад/вход + вывеска (обложка)</span></li>
     <li><span class="en">room/bunk (sockets, lockers, view)</span> <span class="ru">— номер/койка (розетки, шкафчики, вид)</span></li>
     <li><span class="en">bathrooms (cleanliness is the top fear)</span> <span class="ru">— санузлы (чистота — главный страх)</span></li>
-    <li><span class="en">common areas (lounge, kitchen, terrace/rooftop, Mekong view)</span> <span class="ru">— общие зоны (зал, кухня, терраса, вид на Меконг)</span></li>
+    <li><span class="en">common areas (lounge, kitchen, terrace, Mekong view)</span> <span class="ru">— общие зоны (зал, кухня, терраса, вид на Меконг)</span></li>
     <li><span class="en">breakfast/café if any</span> <span class="ru">— завтрак/кафе если есть</span></li>
     <li><span class="en">location: road to pier, to border, parking</span> <span class="ru">— локация: дорога до пирса, до границы, парковка</span></li>
   </ul>
 
   <div class="tip"><strong>Agree ahead:</strong> when to shoot (daylight), the order of properties, whether rooms are free/clean, and shooting with no people in frame.<br>
-  <span class="ru">Договориться заранее: когда снимать (дневной свет), порядок объектов, свободны ли номера, снимать без людей в кадре.</span></div>
+  <span class="ru">Договориться заранее: когда снимать, порядок объектов, свободны ли номера, без людей в кадре.</span></div>
 
   <p class="foot">DirectGuest · December 2026 · internal checklist, not for the client's eyes<br><span class="ru">Внутренний чек-лист, не для передачи клиенту.</span></p>
 </div>
