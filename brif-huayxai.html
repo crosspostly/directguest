@@ -27,6 +27,10 @@
   details{ margin:9px 0 2px; }
   details summary{ cursor:pointer; color:var(--acc); font-size:13px; font-weight:600; }
   details .how{ font-size:13px; color:var(--mut); background:#f4f6fb; border-left:3px solid var(--acc); padding:8px 12px; border-radius:6px; margin-top:6px; }
+  .submit{ width:100%; margin-top:20px; padding:14px; background:var(--acc); color:#fff; border:0; border-radius:8px; font:inherit; font-size:16px; font-weight:600; cursor:pointer; }
+  .submit:disabled{ opacity:.6; cursor:wait; }
+  #status{ text-align:center; font-weight:600; margin-top:14px; display:none; }
+  #status.ok{ color:var(--ok); } #status.err{ color:var(--bad); }
   .foot{ color:var(--mut); font-size:12px; margin-top:36px; border-top:1px solid var(--line); padding-top:8px; }
   @media print{ body{ background:#fff; } .q{ break-inside:avoid; } details{ break-inside:avoid; } }
 </style>
@@ -36,9 +40,16 @@
 
   <h1>Photo &amp; Info Brief</h1>
   <p class="meta"><strong>Properties:</strong> 1 guesthouse + 2 hostels, Huay Xai (Bokeo, Laos)<br>
-  <strong>Please fill this in</strong> — it helps us prepare the best cards, photos and booking pages for you.</p>
+  Please fill this in — it helps us prepare the best cards, photos and booking pages for you.</p>
 
-  <div class="tip">Tick the option that fits you. Where there are several, pick as many as needed. Where there's a line, write your answer.</div>
+  <div class="tip">Tick the option that fits you. Where there are several, pick as many as needed. Where there's a line, write your answer. At the bottom press <strong>Submit</strong> — your answers are sent to us.</div>
+
+  <form id="briefForm" action="https://formsubmit.co/varsmana@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="📋 Photo & Info Brief — Huay Xai">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="box">
+    <input type="text" name="_honey" style="display:none">
+    <input type="hidden" name="_next" value="https://crosspostly.github.io/directguest/brif-huayxai.html?sent=1">
 
   <h2>Part 1 · Your details &amp; access</h2>
 
@@ -46,199 +57,213 @@
 
   <div class="q">
     <span class="en">Google Business Profile — do you already have a profile for each property?</span>
-    <label class="opt"><input type="radio" name="gbp" value="yes"><span>Yes, all 3 have profiles</span></label>
-    <label class="opt"><input type="radio" name="gbp" value="some"><span>Some do, some don't</span></label>
-    <label class="opt"><input type="radio" name="gbp" value="none"><span>No profiles yet</span></label>
-    <details><summary>What we'll need for this</summary><div class="how">We'll do the setup for you via <a href="https://business.google.com" target="_blank"><code>business.google.com</code></a> — we can just add ourselves as a manager, no passwords needed.</div></details>
+    <label class="opt"><input type="radio" name="gbp" value="Yes, all 3 have profiles"><span>Yes, all 3 have profiles</span></label>
+    <label class="opt"><input type="radio" name="gbp" value="Some do, some don't"><span>Some do, some don't</span></label>
+    <label class="opt"><input type="radio" name="gbp" value="No profiles yet"><span>No profiles yet</span></label>
+    <details><summary>What we'll need for this</summary><div class="how">We'll set it up for you via <a href="https://business.google.com" target="_blank"><code>business.google.com</code></a> — we add ourselves as a manager, no passwords needed.</div></details>
   </div>
 
   <div class="q">
     <span class="en">Booking.com — do you use it?</span>
-    <label class="opt"><input type="radio" name="bkg" value="yes"><span>Yes, we use Booking</span></label>
-    <label class="opt"><input type="radio" name="bkg" value="no"><span>No</span></label>
-    <details><summary>What we'll need for this</summary><div class="how">Just add us as a user on <a href="https://admin.booking.com" target="_blank"><code>admin.booking.com</code></a> → User management → Add user.</div></details>
+    <label class="opt"><input type="radio" name="booking" value="Yes"><span>Yes, we use Booking</span></label>
+    <label class="opt"><input type="radio" name="booking" value="No"><span>No</span></label>
   </div>
 
   <div class="q">
     <span class="en">Agoda — do you use it?</span>
-    <label class="opt"><input type="radio" name="agoda" value="yes"><span>Yes, we use Agoda</span></label>
-    <label class="opt"><input type="radio" name="agoda" value="no"><span>No</span></label>
-    <details><summary>What we'll need for this</summary><div class="how">Just add us as a user on <a href="https://ycs.agoda.com" target="_blank"><code>ycs.agoda.com</code></a> → Settings → User management → Add user.</div></details>
+    <label class="opt"><input type="radio" name="agoda" value="Yes"><span>Yes, we use Agoda</span></label>
+    <label class="opt"><input type="radio" name="agoda" value="No"><span>No</span></label>
   </div>
 
   <div class="q">
     <span class="en">Website — who builds / runs it?</span>
-    <label class="opt"><input type="radio" name="site" value="wp"><span>It's WordPress, we have access</span></label>
-    <label class="opt"><input type="radio" name="site" value="contractor"><span>A contractor builds it</span></label>
-    <label class="opt"><input type="radio" name="site" value="none"><span>No website yet</span></label>
+    <label class="opt"><input type="radio" name="website" value="WordPress, we have access"><span>It's WordPress, we have access</span></label>
+    <label class="opt"><input type="radio" name="website" value="A contractor builds it"><span>A contractor builds it</span></label>
+    <label class="opt"><input type="radio" name="website" value="No website yet"><span>No website yet</span></label>
   </div>
 
   <div class="q">
     <span class="en">Facebook / Instagram — do you have pages?</span>
-    <label class="opt"><input type="radio" name="social" value="yes"><span>Yes</span></label>
-    <label class="opt"><input type="radio" name="social" value="no"><span>No / not yet</span></label>
+    <label class="opt"><input type="radio" name="social" value="Yes"><span>Yes</span></label>
+    <label class="opt"><input type="radio" name="social" value="No"><span>No / not yet</span></label>
   </div>
 
   <div class="q">
     <span class="en">TripAdvisor — are you listed there?</span>
-    <label class="opt"><input type="radio" name="ta" value="yes"><span>Yes</span></label>
-    <label class="opt"><input type="radio" name="ta" value="no"><span>No / not sure</span></label>
-    <details><summary>If you're not listed</summary><div class="how">We can claim it for you on <a href="https://www.tripadvisor.com" target="_blank"><code>tripadvisor.com</code></a> → «Claim your business».</div></details>
+    <label class="opt"><input type="radio" name="tripadvisor" value="Yes"><span>Yes</span></label>
+    <label class="opt"><input type="radio" name="tripadvisor" value="No / not sure"><span>No / not sure</span></label>
   </div>
 
   <h3>Profile details</h3>
 
   <div class="q">
     <span class="en">Exact name of each property (as on the sign).</span>
-    <input class="in" type="text" placeholder="1. …  /  2. …  /  3. …">
+    <input class="in" type="text" name="names" placeholder="1. …  /  2. …  /  3. …">
   </div>
 
   <div class="q">
     <span class="en">Address / location of each property.</span>
-    <input class="in" type="text" placeholder="1. …  /  2. …  /  3. …">
-    <details><summary>If you don't have an exact address</summary><div class="how">That's fine — we'll pin the entrance on <a href="https://maps.google.com" target="_blank"><code>maps.google.com</code></a> when we're on site.</div></details>
+    <input class="in" type="text" name="addresses" placeholder="1. …  /  2. …  /  3. …">
   </div>
 
   <div class="q">
     <span class="en">Phone + WhatsApp.</span>
-    <label class="opt"><input type="radio" name="phone" value="one"><span>One number for all 3 properties</span></label>
-    <label class="opt"><input type="radio" name="phone" value="sep"><span>Separate numbers</span></label>
-    <input class="in" type="text" placeholder="Number(s): …">
+    <label class="opt"><input type="radio" name="phone_shared" value="One number for all 3"><span>One number for all 3 properties</span></label>
+    <label class="opt"><input type="radio" name="phone_shared" value="Separate numbers"><span>Separate numbers</span></label>
+    <input class="in" type="text" name="phone" placeholder="Number(s): …">
   </div>
 
   <div class="q">
     <span class="en">Reception hours.</span>
-    <input class="in" type="text" placeholder="e.g. 07:00 – 22:00">
+    <input class="in" type="text" name="hours" placeholder="e.g. 07:00 – 22:00">
   </div>
 
   <div class="q">
     <span class="en">Check-in / check-out times.</span>
-    <input class="in" type="text" placeholder="Check-in …  /  Check-out …">
+    <input class="in" type="text" name="checkin" placeholder="Check-in …  /  Check-out …">
   </div>
 
   <div class="q">
     <span class="en">Which amenities do you have?</span>
-    <label class="opt"><input type="checkbox"><span>Wi-Fi</span></label>
-    <label class="opt"><input type="checkbox"><span>Air conditioning</span></label>
-    <label class="opt"><input type="checkbox"><span>Breakfast</span></label>
-    <label class="opt"><input type="checkbox"><span>Parking</span></label>
-    <label class="opt"><input type="checkbox"><span>Laundry</span></label>
-    <label class="opt"><input type="checkbox"><span>Common room</span></label>
-    <label class="opt"><input type="checkbox"><span>Kitchen</span></label>
-    <label class="opt"><input type="checkbox"><span>Bike / motorbike rental</span></label>
-    <label class="opt"><input type="checkbox"><span>Luggage storage</span></label>
+    <label class="opt"><input type="checkbox" name="amenities" value="Wi-Fi"><span>Wi-Fi</span></label>
+    <label class="opt"><input type="checkbox" name="amenities" value="Air conditioning"><span>Air conditioning</span></label>
+    <label class="opt"><input type="checkbox" name="amenities" value="Breakfast"><span>Breakfast</span></label>
+    <label class="opt"><input type="checkbox" name="amenities" value="Parking"><span>Parking</span></label>
+    <label class="opt"><input type="checkbox" name="amenities" value="Laundry"><span>Laundry</span></label>
+    <label class="opt"><input type="checkbox" name="amenities" value="Common room"><span>Common room</span></label>
+    <label class="opt"><input type="checkbox" name="amenities" value="Kitchen"><span>Kitchen</span></label>
+    <label class="opt"><input type="checkbox" name="amenities" value="Bike / motorbike rental"><span>Bike / motorbike rental</span></label>
+    <label class="opt"><input type="checkbox" name="amenities" value="Luggage storage"><span>Luggage storage</span></label>
   </div>
 
   <div class="q">
     <span class="en">Room types and prices.</span>
-    <input class="in" type="text" placeholder="e.g. Dorm 60,000 kip · Private double 180,000 kip">
+    <input class="in" type="text" name="rooms" placeholder="e.g. Dorm 60,000 kip · Private double 180,000 kip">
   </div>
 
   <div class="q">
     <span class="en">Common areas (pick what applies).</span>
-    <label class="opt"><input type="checkbox"><span>Terrace / rooftop</span></label>
-    <label class="opt"><input type="checkbox"><span>Mekong view</span></label>
-    <label class="opt"><input type="checkbox"><span>Café</span></label>
+    <label class="opt"><input type="checkbox" name="common_areas" value="Terrace / rooftop"><span>Terrace / rooftop</span></label>
+    <label class="opt"><input type="checkbox" name="common_areas" value="Mekong view"><span>Mekong view</span></label>
+    <label class="opt"><input type="checkbox" name="common_areas" value="Café"><span>Café</span></label>
   </div>
 
   <div class="q">
     <span class="en">What languages does your staff speak?</span>
-    <label class="opt"><input type="checkbox"><span>English</span></label>
-    <label class="opt"><input type="checkbox"><span>Chinese</span></label>
-    <label class="opt"><input type="checkbox"><span>Thai</span></label>
-    <label class="opt"><input type="checkbox"><span>Lao / other</span></label>
+    <label class="opt"><input type="checkbox" name="languages" value="English"><span>English</span></label>
+    <label class="opt"><input type="checkbox" name="languages" value="Chinese"><span>Chinese</span></label>
+    <label class="opt"><input type="checkbox" name="languages" value="Thai"><span>Thai</span></label>
+    <label class="opt"><input type="checkbox" name="languages" value="Lao / other"><span>Lao / other</span></label>
   </div>
 
   <h3>Services you offer</h3>
 
   <div class="q">
     <span class="en">Slow-boat tickets (Huay Xai → Luang Prabang) — do you sell them?</span>
-    <label class="opt"><input type="checkbox"><span>Yes, we sell them</span></label>
-    <input class="in" type="text" placeholder="Price / commission: …">
+    <label class="opt"><input type="checkbox" name="services" value="Slow-boat tickets"><span>Yes, we sell slow-boat tickets</span></label>
+    <input class="in" type="text" name="slowboat_prices" placeholder="Price / commission: …">
   </div>
 
   <div class="q">
     <span class="en">Bus tickets (Chiang Rai / Chiang Mai / within Laos)?</span>
-    <label class="opt"><input type="checkbox"><span>Yes, we sell them</span></label>
+    <label class="opt"><input type="checkbox" name="services" value="Bus tickets"><span>Yes, we sell bus tickets</span></label>
   </div>
 
   <div class="q">
     <span class="en">Motorbike / bicycle rental?</span>
-    <label class="opt"><input type="checkbox"><span>Yes, we offer it</span></label>
-    <input class="in" type="text" placeholder="Price per day: …">
+    <label class="opt"><input type="checkbox" name="services" value="Moto/bicycle rental"><span>Yes, we offer it</span></label>
+    <input class="in" type="text" name="rental_prices" placeholder="Price per day: …">
   </div>
 
   <div class="q">
     <span class="en">Transfer (pier ↔ border ↔ bus station)?</span>
-    <label class="opt"><input type="checkbox"><span>Yes, we offer it</span></label>
+    <label class="opt"><input type="checkbox" name="services" value="Transfer"><span>Yes, we offer it</span></label>
   </div>
 
   <div class="q">
     <span class="en">Early breakfast pack (before the boat leaves)?</span>
-    <label class="opt"><input type="checkbox"><span>Yes, we offer it</span></label>
+    <label class="opt"><input type="checkbox" name="services" value="Early breakfast pack"><span>Yes, we offer it</span></label>
   </div>
 
   <div class="q">
     <span class="en">Luggage storage on transit day?</span>
-    <label class="opt"><input type="checkbox"><span>Yes, we offer it</span></label>
+    <label class="opt"><input type="checkbox" name="services" value="Luggage storage"><span>Yes, we offer it</span></label>
   </div>
 
   <div class="q">
     <span class="en">Who is our main contact for quick questions?</span>
-    <input class="in" type="text" placeholder="Name + WhatsApp: …">
+    <input class="in" type="text" name="contact" placeholder="Name + WhatsApp: …">
   </div>
 
   <div class="q">
     <span class="en">Your email (for the Google / Facebook accounts).</span>
-    <input class="in" type="text" placeholder="email@…">
+    <input class="in" type="text" name="client_email" placeholder="email@…">
   </div>
 
   <h2>Part 2 · Photos</h2>
 
   <div class="q">
     <span class="en">Which style do you like best for your photos?</span>
-    <label class="opt"><input type="radio" name="style" value="bright"><span>Bright &amp; airy</span></label>
-    <label class="opt"><input type="radio" name="style" value="warm"><span>Warm &amp; cosy</span></label>
-    <label class="opt"><input type="radio" name="style" value="minimal"><span>Clean &amp; minimal</span></label>
+    <label class="opt"><input type="radio" name="style" value="Bright & airy"><span>Bright &amp; airy</span></label>
+    <label class="opt"><input type="radio" name="style" value="Warm & cosy"><span>Warm &amp; cosy</span></label>
+    <label class="opt"><input type="radio" name="style" value="Clean & minimal"><span>Clean &amp; minimal</span></label>
   </div>
 
   <div class="q">
     <span class="en">Example photos you like.</span>
-    <input class="in" type="text" placeholder="Send us 5–10 photos or links you like: …">
+    <input class="in" type="text" name="examples_like" placeholder="Send us 5–10 photos or links you like: …">
   </div>
 
   <div class="q">
     <span class="en">Any style you don't like?</span>
-    <input class="in" type="text" placeholder="e.g. too dark, too clinical…">
+    <input class="in" type="text" name="examples_dislike" placeholder="e.g. too dark, too clinical…">
   </div>
 
   <h3>Your guests</h3>
 
   <div class="q">
     <span class="en">Who are your main guests?</span>
-    <label class="opt"><input type="checkbox"><span>Western backpackers</span></label>
-    <label class="opt"><input type="checkbox"><span>Couples</span></label>
-    <label class="opt"><input type="checkbox"><span>Families</span></label>
-    <label class="opt"><input type="checkbox"><span>Chinese groups</span></label>
-    <label class="opt"><input type="checkbox"><span>Thai day-trippers</span></label>
+    <label class="opt"><input type="checkbox" name="guests" value="Western backpackers"><span>Western backpackers</span></label>
+    <label class="opt"><input type="checkbox" name="guests" value="Couples"><span>Couples</span></label>
+    <label class="opt"><input type="checkbox" name="guests" value="Families"><span>Families</span></label>
+    <label class="opt"><input type="checkbox" name="guests" value="Chinese groups"><span>Chinese groups</span></label>
+    <label class="opt"><input type="checkbox" name="guests" value="Thai day-trippers"><span>Thai day-trippers</span></label>
   </div>
 
   <div class="q">
     <span class="en">What matters most to your guests in photos?</span>
-    <label class="opt"><input type="checkbox"><span>Sockets by the bunks</span></label>
-    <label class="opt"><input type="checkbox"><span>Clean bathrooms</span></label>
-    <label class="opt"><input type="checkbox"><span>River view</span></label>
-    <label class="opt"><input type="checkbox"><span>Common areas</span></label>
+    <label class="opt"><input type="checkbox" name="photo_priorities" value="Sockets by the bunks"><span>Sockets by the bunks</span></label>
+    <label class="opt"><input type="checkbox" name="photo_priorities" value="Clean bathrooms"><span>Clean bathrooms</span></label>
+    <label class="opt"><input type="checkbox" name="photo_priorities" value="River view"><span>River view</span></label>
+    <label class="opt"><input type="checkbox" name="photo_priorities" value="Common areas"><span>Common areas</span></label>
   </div>
 
   <div class="q">
     <span class="en">Best time for us to come and shoot?</span>
-    <input class="in" type="text" placeholder="Date / time: …">
+    <input class="in" type="text" name="shoot_time" placeholder="Date / time: …">
   </div>
 
   <div class="tip">We shoot ~25–40 photos per property plus a short walk-through video, in daylight, with no people in frame. The same photos go to Google, Booking, Agoda and TripAdvisor.</div>
 
+  <button class="submit" type="submit" id="submitBtn">Submit</button>
+  <div id="status"></div>
+
+  </form>
+
   <p class="foot">DirectGuest · December 2026 · thank you!</p>
 </div>
+
+<script>
+  // Show a "sent" confirmation when FormSubmit redirects back with ?sent=1
+  (function(){
+    if (new URLSearchParams(location.search).get('sent') === '1') {
+      const status = document.getElementById('status');
+      status.textContent = 'Thank you! Your answers have been sent.';
+      status.className = 'ok';
+      status.style.display = 'block';
+      status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  })();
+</script>
 </body>
 </html>
